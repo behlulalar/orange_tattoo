@@ -1,0 +1,1195 @@
+/* =============================================
+   ORANGE TATTOO GALLERY — Randevu akışı teması (sade / editorial)
+   style.css ve mobile-safe.css'ten SONRA yüklenir.
+   Geri almak için index.html'deki bu dosyanın <link> satırını silin.
+   ============================================= */
+
+:root {
+    --og: #FF6B1A;          /* sakin, hafif mat turuncu */
+    --og-soft: rgba(255, 107, 26, 0.14);
+    --paper: #f4ede4;       /* sıcak krem metin */
+    --muted: rgba(244, 237, 228, 0.55);
+    --hair: rgba(244, 237, 228, 0.14);
+    --card: rgba(14, 11, 9, 0.72);
+    --serif: "Anton", "Arial Narrow", Impact, sans-serif;
+    --sans: "Inter", system-ui, -apple-system, sans-serif;
+}
+
+/* ---------- Kartlar ve modallar: ince çizgili cam yüzey ---------- */
+.booking-page .booking-center .step-content,
+.booking-left > .step-content,
+#verify-modal.verify-code-modal,
+#customer-verify-modal.verify-code-modal,
+#customer-login-modal,
+#welcome-modal,
+#success-modal {
+    background: var(--card) !important;
+    backdrop-filter: blur(22px) saturate(1.15);
+    -webkit-backdrop-filter: blur(22px) saturate(1.15);
+    border: 1px solid var(--hair) !important;
+    border-radius: 6px !important;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45) !important;
+    color: var(--paper);
+    clip-path: none !important;
+}
+
+.booking-page .booking-center .step-content::before,
+.booking-page .booking-center .step-content::after,
+.booking-left > .step-content::before,
+.booking-left > .step-content::after,
+#verify-modal.verify-code-modal::before,
+#verify-modal.verify-code-modal::after,
+#customer-verify-modal.verify-code-modal::before,
+#customer-verify-modal.verify-code-modal::after,
+#customer-login-modal::before,
+#customer-login-modal::after,
+#welcome-modal::before,
+#welcome-modal::after,
+#success-modal::before,
+#success-modal::after {
+    content: none !important;
+}
+
+.booking-page .booking-center .step-content,
+.booking-left > .step-content {
+    padding: 38px 36px 32px;
+}
+
+/* ---------- Başlıklar: serif ---------- */
+.booking-page .step-content h2,
+#verify-modal.verify-code-modal h2,
+#customer-verify-modal.verify-code-modal h2,
+#customer-login-modal h2,
+#welcome-modal h2,
+#success-modal h2 {
+    font-family: var(--serif) !important;
+    font-weight: 400 !important;
+    font-style: normal !important;
+    font-size: 28px !important;
+    letter-spacing: 0.06em !important;
+    text-transform: uppercase !important;
+    color: var(--paper) !important;
+    line-height: 1.15;
+}
+
+.booking-page .step-content h2 i,
+#customer-login-modal h2 i {
+    display: none;
+}
+
+.booking-center .divider,
+.booking-left > .step-content .divider {
+    background: var(--og) !important;
+    height: 1px !important;
+    width: 36px !important;
+    margin: 14px 0 26px !important;
+}
+
+/* ---------- Stepper: ince daireler ---------- */
+.booking-center .stepper {
+    gap: 0;
+    margin-bottom: 26px;
+}
+
+.booking-center .step {
+    clip-path: none !important;
+    border-radius: 50% !important;
+    background: transparent !important;
+    border: 1px solid var(--hair) !important;
+    box-shadow: none !important;
+    transform: none !important;
+}
+
+.booking-center .step-icon {
+    color: var(--muted) !important;
+    font-size: 0.8em;
+}
+
+.booking-center .step.active {
+    border-color: var(--og) !important;
+    background: var(--og-soft) !important;
+}
+
+.booking-center .step.active .step-icon {
+    color: var(--og) !important;
+}
+
+.booking-center .step.completed {
+    background: var(--og) !important;
+    border-color: var(--og) !important;
+}
+
+.booking-center .step.completed .step-icon {
+    color: #1a0f07 !important;
+}
+
+.booking-center .step::after {
+    background: var(--hair) !important;
+    height: 1px !important;
+}
+
+.booking-center .step.completed::after {
+    background: var(--og) !important;
+}
+
+/* ---------- Etiketler ve alanlar ---------- */
+.booking-page .step-content label,
+.booking-page .auth-modal-form label,
+.booking-left .step-content label {
+    font-family: var(--sans) !important;
+    font-size: 11px !important;
+    font-weight: 500 !important;
+    letter-spacing: 0.18em !important;
+    text-transform: uppercase;
+    color: var(--muted) !important;
+}
+
+.booking-center .phone-input-wrapper,
+#customer-login-modal .phone-input-wrapper,
+.booking-center .form-group input[type="text"],
+.booking-center .form-group input[type="tel"],
+.booking-left .step-content .form-group input[type="text"],
+.booking-left .step-content .form-group input[type="tel"],
+.booking-left .step-content .form-group input[type="email"],
+.booking-left .step-content .form-group textarea,
+.booking-left .step-content .form-group select,
+.booking-left .step-content input.loyalty-code-input {
+    border-radius: 4px !important;
+    background: rgba(255, 255, 255, 0.04) !important;
+    color: var(--paper) !important;
+    border: 1px solid var(--hair) !important;
+    box-shadow: none !important;
+    transition: border-color 0.25s, background 0.25s;
+}
+
+.booking-center .phone-input-wrapper:focus-within,
+#customer-login-modal .phone-input-wrapper:focus-within,
+.booking-left .step-content .form-group input:focus,
+.booking-left .step-content .form-group textarea:focus,
+.booking-left .step-content .form-group select:focus,
+.booking-center .form-group input:focus {
+    border-color: rgba(255, 107, 26, 0.7) !important;
+    background: rgba(255, 255, 255, 0.06) !important;
+    box-shadow: none !important;
+    outline: none;
+}
+
+.booking-left .step-content .form-group input::placeholder,
+.booking-left .step-content .form-group textarea::placeholder {
+    color: rgba(244, 237, 228, 0.3) !important;
+}
+
+.booking-page .phone-prefix {
+    color: var(--paper) !important;
+    background: transparent !important;
+    border-right: 1px solid var(--hair) !important;
+    border-radius: 0 !important;
+    font-family: var(--sans);
+    letter-spacing: 0.04em;
+}
+
+.booking-page .phone-check-btn {
+    color: var(--og) !important;
+}
+
+.booking-page .help-text,
+.booking-page .verify-info {
+    color: var(--muted) !important;
+    font-size: 12.5px;
+    line-height: 1.6;
+}
+
+/* ---------- Butonlar: sade, geniş harf aralıklı ---------- */
+.booking-page .primary-btn,
+.auth-modal-form .primary-btn,
+#welcome-modal .primary-btn,
+#success-modal .primary-btn,
+#verify-modal.verify-code-modal .auth-modal-form .primary-btn,
+#customer-verify-modal.verify-code-modal .auth-modal-form .primary-btn,
+#customer-login-modal .primary-btn {
+    border-radius: 4px !important;
+    background: var(--og) !important;
+    color: #1a0f07 !important;
+    border: none !important;
+    clip-path: none !important;
+    box-shadow: none !important;
+    font-family: var(--serif) !important;
+    font-style: normal !important;
+    font-size: 15px !important;
+    font-weight: 400 !important;
+    letter-spacing: 0.16em !important;
+    text-transform: uppercase;
+    transition: background 0.25s, transform 0.15s;
+}
+
+.booking-page .primary-btn:hover,
+.auth-modal-form .primary-btn:hover,
+#welcome-modal .primary-btn:hover,
+#success-modal .primary-btn:hover,
+#verify-modal.verify-code-modal .auth-modal-form .primary-btn:hover,
+#customer-verify-modal.verify-code-modal .auth-modal-form .primary-btn:hover,
+#customer-login-modal .primary-btn:hover {
+    background: #ff8540 !important;
+    letter-spacing: 0.16em !important;
+    filter: none;
+}
+
+.booking-page .primary-btn:active {
+    transform: translateY(1px);
+}
+
+.booking-page .primary-btn:disabled,
+#verify-modal .auth-modal-form .primary-btn:disabled,
+#customer-verify-modal .auth-modal-form .primary-btn:disabled {
+    background: rgba(244, 237, 228, 0.1) !important;
+    color: rgba(244, 237, 228, 0.35) !important;
+}
+
+.booking-page .secondary-btn,
+#verify-modal .secondary-btn,
+#customer-verify-modal .secondary-btn {
+    border-radius: 4px !important;
+    background: transparent !important;
+    border: 1px solid var(--hair) !important;
+    color: var(--paper) !important;
+    font-family: var(--sans) !important;
+    font-size: 11px !important;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+}
+
+.booking-page .secondary-btn:hover {
+    border-color: var(--og) !important;
+    background: transparent !important;
+}
+
+/* ---------- Modal arka planı ---------- */
+#verify-overlay,
+#welcome-overlay,
+#success-overlay,
+#customer-login-overlay,
+#customer-verify-overlay {
+    background: rgba(6, 4, 3, 0.7) !important;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+#verify-modal.verify-code-modal,
+#customer-verify-modal.verify-code-modal,
+#customer-login-modal,
+#welcome-modal,
+#success-modal {
+    padding: 44px 38px 36px !important;
+    animation: ogFade 0.45s ease both !important;
+}
+
+@keyframes ogFade {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+.verify-close-btn {
+    border-radius: 50% !important;
+    background: transparent !important;
+    border: 1px solid var(--hair) !important;
+    color: var(--muted) !important;
+    transition: all 0.25s;
+}
+
+.verify-close-btn:hover {
+    color: var(--paper) !important;
+    border-color: var(--paper) !important;
+    background: transparent !important;
+    transform: none;
+}
+
+/* ---------- Doğrulama kodu ---------- */
+.verify-code-modal .verify-modal-header {
+    flex-direction: column;
+    gap: 14px;
+}
+
+.verify-code-modal .verify-modal-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 50% !important;
+    background: transparent !important;
+    border: 1px solid var(--og) !important;
+    color: var(--og) !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 17px;
+    clip-path: none !important;
+}
+
+.verify-code-modal .verify-modal-header h2 i {
+    display: none;
+}
+
+#countdown-timer.verify-countdown,
+#customer-countdown-timer.verify-countdown {
+    border: none;
+    background: none;
+    padding: 0;
+    color: var(--og) !important;
+    font-family: var(--sans);
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+}
+
+#countdown-timer.verify-countdown.warning,
+#customer-countdown-timer.verify-countdown.warning {
+    color: #e6b34a !important;
+}
+
+#countdown-timer.verify-countdown.expired,
+#customer-countdown-timer.verify-countdown.expired {
+    color: #d9534f !important;
+}
+
+#verify-modal .otp-field-visible,
+#customer-verify-modal .otp-field-visible,
+.booking-page #verify-modal .otp-field-visible,
+.booking-page #customer-verify-modal .otp-field-visible {
+    border-radius: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    border-bottom: 1px solid rgba(244, 237, 228, 0.4) !important;
+    color: var(--paper) !important;
+    font-family: var(--serif) !important;
+    font-size: 34px !important;
+    font-weight: 400;
+    font-style: normal;
+    letter-spacing: 0.4em !important;
+    text-indent: 0.4em;
+    text-align: center;
+    box-shadow: none !important;
+}
+
+#verify-modal .otp-single-box.is-focused .otp-field-visible,
+#customer-verify-modal .otp-single-box.is-focused .otp-field-visible,
+#verify-modal .otp-single-box.is-complete .otp-field-visible,
+#customer-verify-modal .otp-single-box.is-complete .otp-field-visible {
+    border-bottom: 1px solid var(--og) !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+/* ---------- Karşılama / başarı ---------- */
+.welcome-icon-wrapper,
+.success-icon {
+    border-radius: 50% !important;
+    background: transparent !important;
+    border: 1px solid var(--og) !important;
+    color: var(--og) !important;
+    clip-path: none !important;
+    box-shadow: none !important;
+}
+
+#welcome-modal p {
+    color: var(--muted) !important;
+    font-family: var(--serif) !important;
+    font-style: normal;
+    font-weight: 400;
+    font-size: 20px !important;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    text-transform: none;
+    letter-spacing: 0;
+}
+
+#success-modal p {
+    color: var(--muted) !important;
+}
+
+.success-ref-code {
+    border: 1px solid var(--hair) !important;
+    border-radius: 4px !important;
+    background: rgba(255, 255, 255, 0.04) !important;
+    color: var(--paper) !important;
+    font-family: var(--serif) !important;
+    font-size: 24px;
+    font-weight: 400;
+    font-style: normal;
+    letter-spacing: 0.12em;
+}
+
+.success-ref-copy-btn {
+    border-radius: 4px !important;
+    border: 1px solid var(--hair) !important;
+    background: transparent !important;
+    color: var(--paper) !important;
+}
+
+.success-ref-copy-btn:hover {
+    border-color: var(--og) !important;
+    background: transparent !important;
+}
+
+/* ---------- Hata ---------- */
+.booking-page .customer-error-message {
+    border-radius: 4px !important;
+    border: none !important;
+    background: rgba(217, 83, 79, 0.12) !important;
+    color: #f0a8a5 !important;
+}
+
+.booking-page .customer-error-message:empty {
+    display: none !important;
+}
+
+/* ---------- Seçim düğmeleri ---------- */
+.style-btn-grid button,
+.region-btn-grid button,
+.size-btn-grid button {
+    border-radius: 4px !important;
+    border: 1px solid var(--hair) !important;
+    background: rgba(255, 255, 255, 0.03) !important;
+    color: var(--paper);
+    transition: all 0.25s;
+}
+
+.style-btn-grid button:hover,
+.region-btn-grid button:hover,
+.size-btn-grid button:hover {
+    border-color: rgba(255, 107, 26, 0.6) !important;
+    background: rgba(255, 107, 26, 0.06) !important;
+}
+
+.style-btn-grid button.active,
+.style-btn-grid button.selected,
+.region-btn-grid button.active,
+.region-btn-grid button.selected,
+.size-btn-grid button.active,
+.size-btn-grid button.selected {
+    border-color: var(--og) !important;
+    background: var(--og-soft) !important;
+    box-shadow: none !important;
+}
+
+/* ---------- Mobil: alttan açılan panel ---------- */
+@media (max-width: 600px) {
+    #verify-overlay,
+    #welcome-overlay,
+    #success-overlay,
+    #customer-login-overlay,
+    #customer-verify-overlay {
+        align-items: flex-end !important;
+    }
+
+    #verify-modal.verify-code-modal,
+    #customer-verify-modal.verify-code-modal,
+    #customer-login-modal,
+    #welcome-modal,
+    #success-modal {
+        width: 100% !important;
+        max-width: 100% !important;
+        border-radius: 18px 18px 0 0 !important;
+        border-bottom: none !important;
+        padding: 36px 24px calc(28px + env(safe-area-inset-bottom)) !important;
+        animation: ogSheet 0.45s cubic-bezier(0.2, 0.9, 0.25, 1) both !important;
+    }
+
+    .booking-page .booking-center .step-content,
+    .booking-left > .step-content {
+        padding: 28px 22px 24px;
+    }
+
+    .booking-page .step-content h2 {
+        font-size: 24px !important;
+    }
+
+    #verify-modal .otp-field-visible,
+    #customer-verify-modal .otp-field-visible,
+    .booking-page #verify-modal .otp-field-visible,
+    .booking-page #customer-verify-modal .otp-field-visible {
+        font-size: 28px !important;
+        letter-spacing: 0.3em !important;
+        text-indent: 0.3em;
+    }
+}
+
+@keyframes ogSheet {
+    from {
+        transform: translateY(100%);
+    }
+
+    to {
+        transform: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+#countdown-timer.verify-countdown,
+#customer-countdown-timer.verify-countdown {
+    font-family: var(--sans) !important;
+    font-weight: 500;
+    margin: 6px 0 18px;
+}
+
+/* Inter 500: gövde metni */
+.booking-page .step-content,
+.booking-page .auth-modal-form,
+.booking-page .verify-info,
+.booking-page .help-text,
+.booking-page .secondary-btn,
+.booking-page input,
+.booking-page textarea,
+.booking-page select,
+#welcome-modal,
+#success-modal,
+#verify-modal,
+#customer-verify-modal,
+#customer-login-modal {
+    font-family: var(--sans);
+    font-weight: 500;
+}
+
+/* ---------- Stepper aralığı ---------- */
+.booking-center .stepper {
+    --step-gap: 44px;
+    gap: var(--step-gap) !important;
+}
+
+.booking-center .step::after {
+    width: var(--step-gap) !important;
+    right: calc(var(--step-gap) * -1) !important;
+}
+
+@media (max-width: 900px) {
+    .booking-center .stepper {
+        --step-gap: 30px;
+    }
+}
+
+@media (max-width: 480px) {
+    .booking-center .stepper {
+        --step-gap: 26px;
+        overflow: visible;
+    }
+}
+
+/* =============================================
+   DÜZEN DÜZELTMELERİ
+   ============================================= */
+
+/* 1) İçerik ekrandan uzunsa üst kısım (stepper) kırpılmasın:
+      justify-content:center yerine iki esnek boşluk — sığınca ortalar, taşınca üstten başlar */
+.booking-left {
+    justify-content: flex-start !important;
+}
+
+.booking-left::before,
+.booking-left::after {
+    content: "";
+    flex: 1 1 0;
+    min-height: 0;
+}
+
+/* 2) 2. adımdan itibaren arka plan videosu soluk + bulanık:
+      videodaki "ORANGE" yazısı kartların/stepper'ın arkasında karışmasın */
+.bg-video {
+    transition: filter 0.6s ease, transform 0.6s ease;
+}
+
+.bg-video-overlay {
+    transition: background 0.6s ease;
+}
+
+body.flow-deep .bg-video {
+    filter: blur(10px) saturate(0.85);
+    transform: scale(1.06);
+}
+
+body.flow-deep .bg-video-overlay {
+    background: rgba(6, 4, 3, 0.8);
+}
+
+/* 3) Kısa ekranlarda stepper ve kartlar daha kompakt */
+@media (max-height: 780px) {
+    .booking-left {
+        padding-top: 24px !important;
+        padding-bottom: 24px !important;
+    }
+
+    .booking-center .stepper {
+        --step-gap: 34px;
+        margin-bottom: 16px;
+    }
+
+    .booking-center .step {
+        width: 48px !important;
+        height: 48px !important;
+    }
+
+    .booking-center .step-icon {
+        font-size: 14px;
+    }
+
+    .booking-page .booking-center .step-content,
+    .booking-left > .step-content {
+        padding: 26px 28px 22px;
+    }
+}
+
+@media (max-height: 780px) and (max-width: 480px) {
+    .booking-center .stepper {
+        --step-gap: 22px;
+    }
+
+    .booking-center .step {
+        width: 38px !important;
+        height: 38px !important;
+    }
+}
+
+/* 4) Tarz & Bölge adımında eski beyaz alan/butonları temaya uydur */
+#artist-section .primary-btn,
+#customer-info-section .primary-btn,
+#tattoo-config-section .primary-btn,
+#tattoo-details-section .primary-btn {
+    background-color: var(--og) !important;
+    background-image: none !important;
+    color: #1a0f07 !important;
+}
+
+#tattoo-config-section .secondary-btn,
+#tattoo-details-section .secondary-btn {
+    background: transparent !important;
+    color: var(--paper) !important;
+    border: 1px solid var(--hair) !important;
+}
+
+#tattoo-config-section input.loyalty-code-input,
+.tattoo-config-form-panel .form-group input.loyalty-code-input {
+    background: rgba(255, 255, 255, 0.04) !important;
+    color: var(--paper) !important;
+    border: 1px solid var(--hair) !important;
+    border-radius: 4px !important;
+}
+
+/* =============================================
+   ACI HARİTASI (silüet)
+   ============================================= */
+.body-silhouette-wrap {
+    background: rgba(255, 255, 255, 0.03) !important;
+    border: 1px solid var(--hair) !important;
+    border-radius: 6px !important;
+    padding: 14px 10px !important;
+}
+
+.body-silhouette {
+    max-height: 420px !important;
+    margin: 0 auto;
+}
+
+/* bölgeler: aralarında ince koyu çizgi, boşluk yok */
+.body-zones .body-zone {
+    stroke: rgba(10, 8, 6, 0.9) !important;
+    stroke-width: 1.4 !important;
+    stroke-linejoin: round;
+    paint-order: stroke;
+}
+
+.body-zones .body-zone.pain-tier-low { fill: rgba(61, 156, 96, 0.72); }
+.body-zones .body-zone.pain-tier-mid { fill: rgba(230, 180, 60, 0.72); }
+.body-zones .body-zone.pain-tier-high { fill: rgba(220, 70, 60, 0.74); }
+
+.body-zones .body-zone:hover,
+.body-zones .body-zone.zone-hover {
+    filter: brightness(1.2);
+    stroke: rgba(10, 8, 6, 0.9) !important;
+    stroke-width: 1.4 !important;
+}
+
+.body-zones .body-zone.zone-selected {
+    filter: brightness(1.15) drop-shadow(0 0 3px var(--og));
+    stroke: var(--og) !important;
+    stroke-width: 2 !important;
+}
+
+/* ön / arka görünüm */
+.body-silhouette[data-view="front"] .body-zone[data-view="back"],
+.body-silhouette[data-view="back"] .body-zone[data-view="front"] {
+    display: none;
+}
+
+.body-view-toggle {
+    display: flex;
+    width: max-content;
+    margin: 0 auto 10px;
+    border: 1px solid var(--hair);
+    border-radius: 999px;
+    padding: 3px;
+    gap: 2px;
+}
+
+.body-view-btn {
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    font-family: var(--sans);
+    font-weight: 500;
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    padding: 6px 18px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+}
+
+.body-view-btn.active {
+    background: var(--og);
+    color: #1a0f07;
+}
+
+/* =============================================
+   FOOTER — BehTech
+   ============================================= */
+.page-footer a {
+    color: var(--og) !important;
+    font-weight: 400;
+}
+
+.page-footer a:hover {
+    color: #ff8540 !important;
+}
+
+/* =============================================
+   SOL MENÜ (sidebar)
+   ============================================= */
+.sidebar {
+    width: 320px;
+    background: rgba(12, 9, 7, 0.9) !important;
+    border-right: 1px solid var(--hair) !important;
+    box-shadow: 30px 0 80px rgba(0, 0, 0, 0.5) !important;
+    display: flex;
+    flex-direction: column;
+    max-width: 88vw;
+}
+
+.sidebar-header {
+    padding: 26px 24px 22px !important;
+    border-bottom: 1px solid var(--hair) !important;
+    align-items: flex-start !important;
+}
+
+.sidebar-brand {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.sidebar-brand-name {
+    font-family: var(--serif);
+    font-size: 34px;
+    line-height: 1;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--og);
+}
+
+.sidebar-brand-sub {
+    font-family: var(--sans);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.42em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+.sidebar-close {
+    border-radius: 50% !important;
+    background: transparent !important;
+    border: 1px solid var(--hair) !important;
+    color: var(--muted) !important;
+    flex-shrink: 0;
+}
+
+.sidebar-close:hover {
+    color: var(--paper) !important;
+    border-color: var(--paper) !important;
+    background: transparent !important;
+}
+
+.sidebar-content {
+    padding: 22px 24px 28px !important;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+/* Müşteri Girişi: ana eylem */
+.sidebar-item.sidebar-customer-login,
+.sidebar-customer-login {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 18px !important;
+    margin-bottom: 18px;
+    background: transparent !important;
+    border: 1px solid var(--og) !important;
+    border-radius: 4px !important;
+    color: var(--og) !important;
+    font-family: var(--serif) !important;
+    font-size: 15px !important;
+    font-weight: 400 !important;
+    letter-spacing: 0.16em !important;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.25s, color 0.25s;
+}
+
+.sidebar-customer-login:hover {
+    background: var(--og) !important;
+    color: #1a0f07 !important;
+    transform: none !important;
+}
+
+.sidebar-customer-login i {
+    font-size: 18px;
+    width: auto;
+}
+
+/* Bölümler */
+.sidebar-section {
+    margin-top: 14px !important;
+    padding: 0 !important;
+}
+
+.sidebar-section h3 {
+    font-family: var(--sans) !important;
+    font-size: 10px !important;
+    font-weight: 500 !important;
+    letter-spacing: 0.32em !important;
+    text-transform: uppercase;
+    color: var(--muted) !important;
+    margin: 0 0 6px !important;
+    padding: 0 !important;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.sidebar-section h3 i {
+    display: none;
+}
+
+.sidebar-section h3::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--hair);
+}
+
+/* Bağlantı satırları: kutu yok, ince ayraçlı liste */
+.sidebar-social,
+.sidebar-contact {
+    display: flex !important;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 4px !important;
+    margin: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    border-bottom: 1px solid var(--hair) !important;
+    border-radius: 0 !important;
+    color: var(--paper) !important;
+    font-family: var(--sans) !important;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    letter-spacing: 0.04em !important;
+    text-transform: none !important;
+    text-decoration: none;
+    position: relative;
+    transition: color 0.25s, padding-left 0.25s;
+}
+
+.sidebar-social i,
+.sidebar-contact i {
+    color: var(--og) !important;
+    font-size: 18px !important;
+    width: 22px;
+    text-align: center;
+}
+
+.sidebar-social::after,
+.sidebar-contact::after {
+    content: "→";
+    margin-left: auto;
+    color: var(--muted);
+    font-family: var(--sans);
+    transition: color 0.25s, transform 0.25s;
+}
+
+.sidebar-social:hover,
+.sidebar-contact:hover {
+    background: transparent !important;
+    color: var(--og) !important;
+    padding-left: 10px !important;
+    transform: none !important;
+}
+
+.sidebar-social:hover::after,
+.sidebar-contact:hover::after {
+    color: var(--og);
+    transform: translateX(3px);
+}
+
+/* Menü alt bilgi */
+.sidebar-content::after {
+    content: "© Orange Tattoo Gallery";
+    margin-top: 32px;
+    font-family: var(--sans);
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: rgba(244, 237, 228, 0.3);
+}
+
+/* Hamburger: sade çizgiler, hover'da turuncu */
+.hamburger-btn span {
+    background: var(--paper) !important;
+    height: 2px;
+}
+
+.hamburger-btn:hover span {
+    background: var(--og) !important;
+}
+
+/* =============================================
+   SOL DOCK (menü yerine ikonlar)
+   ============================================= */
+.side-dock {
+    position: fixed;
+    left: 22px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 900;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 10px;
+    background: rgba(14, 11, 9, 0.55);
+    backdrop-filter: blur(16px) saturate(1.2);
+    -webkit-backdrop-filter: blur(16px) saturate(1.2);
+    border: 1px solid var(--hair);
+    border-radius: 999px;
+}
+
+.dock-btn {
+    position: relative;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: none;
+    background: transparent;
+    color: var(--paper);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.25s, color 0.25s, transform 0.25s;
+}
+
+.dock-btn:hover,
+.dock-btn:focus-visible {
+    background: var(--og);
+    color: #1a0f07;
+    transform: scale(1.08);
+    outline: none;
+}
+
+.dock-btn-primary {
+    background: var(--og-soft);
+    color: var(--og);
+    box-shadow: inset 0 0 0 1px rgba(255, 107, 26, 0.55);
+}
+
+.dock-sep {
+    width: 18px;
+    height: 1px;
+    background: var(--hair);
+}
+
+/* Etiket: ikonun sağında açılır */
+.dock-btn::after {
+    content: attr(data-label);
+    position: absolute;
+    left: calc(100% + 14px);
+    top: 50%;
+    transform: translate(-6px, -50%);
+    white-space: nowrap;
+    padding: 7px 12px;
+    background: rgba(14, 11, 9, 0.92);
+    border: 1px solid var(--hair);
+    border-radius: 4px;
+    color: var(--paper);
+    font-family: var(--sans);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s, transform 0.2s;
+}
+
+.dock-btn:hover::after,
+.dock-btn:focus-visible::after {
+    opacity: 1;
+    transform: translate(0, -50%);
+}
+
+/* Dar ekran: dock üstte yatay, içerik altına iner */
+@media (max-width: 900px) {
+    .side-dock {
+        left: 50%;
+        top: 14px;
+        transform: translateX(-50%);
+        flex-direction: row;
+        padding: 6px 8px;
+        gap: 4px;
+    }
+
+    .dock-btn {
+        width: 40px;
+        height: 40px;
+        font-size: 16px;
+    }
+
+    .dock-sep {
+        width: 1px;
+        height: 18px;
+    }
+
+    .dock-btn::after {
+        display: none;
+    }
+
+    .booking-left {
+        padding-top: 78px !important;
+    }
+}
+
+/* ---------- Dock: ikonlar tam ortada, vurgu turuncu değil krem ---------- */
+.dock-btn {
+    padding: 0;
+    line-height: 1;
+}
+
+.dock-btn i {
+    display: block;
+    width: 1em;
+    height: 1em;
+    line-height: 1;
+    text-align: center;
+    margin: 0;
+    transform: translate(var(--nx, 0), var(--ny, 0)); /* glifin görsel merkezine ince ayar */
+}
+
+.dock-btn .fa-phone-alt { --nx: 0.5px; --ny: 0.5px; }
+.dock-btn .fa-whatsapp { --ny: -0.5px; }
+
+.dock-btn:hover,
+.dock-btn:focus-visible {
+    background: var(--paper);
+    color: #14100d;
+    transform: scale(1.08);
+}
+
+.dock-btn-primary {
+    background: rgba(244, 237, 228, 0.1);
+    color: var(--paper);
+    box-shadow: inset 0 0 0 1px rgba(244, 237, 228, 0.55);
+}
+
+.dock-btn-primary:hover,
+.dock-btn-primary:focus-visible {
+    background: var(--paper);
+    box-shadow: none;
+}
+
+/* =============================================
+   STEPPER: turuncu sadece "şu an buradasın" göstergesi (yanıp söner)
+   ============================================= */
+
+/* tamamlanan adımlar: nötr krem, turuncu yok */
+.booking-center .step.completed {
+    background: rgba(244, 237, 228, 0.1) !important;
+    border-color: rgba(244, 237, 228, 0.4) !important;
+    opacity: 1 !important;
+}
+
+.booking-center .step.completed::before {
+    color: var(--paper) !important;
+}
+
+.booking-center .step.completed .step-icon {
+    color: var(--paper) !important;
+}
+
+.booking-center .step.completed::after {
+    background: rgba(244, 237, 228, 0.4) !important;
+}
+
+/* aktif adım: turuncu halka + nabız */
+.booking-center .step.active {
+    background: var(--og-soft) !important;
+    border-color: var(--og) !important;
+    animation: stepBlink 1.6s ease-in-out infinite;
+}
+
+.booking-center .step.active .step-icon {
+    color: var(--og) !important;
+    animation: stepIconBlink 1.6s ease-in-out infinite;
+}
+
+@keyframes stepBlink {
+    0%, 100% {
+        box-shadow: 0 0 0 0 rgba(255, 107, 26, 0.55), 0 0 0 rgba(255, 107, 26, 0);
+        border-color: var(--og);
+    }
+
+    50% {
+        box-shadow: 0 0 0 9px rgba(255, 107, 26, 0), 0 0 18px rgba(255, 107, 26, 0.45);
+        border-color: rgba(255, 107, 26, 0.35);
+    }
+}
+
+@keyframes stepIconBlink {
+    0%, 100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.35;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .booking-center .step.active,
+    .booking-center .step.active .step-icon {
+        animation: none;
+    }
+}

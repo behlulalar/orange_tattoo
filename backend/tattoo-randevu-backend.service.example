@@ -1,0 +1,32 @@
+[Unit]
+Description=Tattoo Randevu Backend (Gunicorn)
+After=network.target postgresql.service
+Wants=postgresql.service
+
+[Service]
+Type=simple
+User=tattooapp
+Group=www-data
+WorkingDirectory=/opt/tattoo-randevu/backend
+EnvironmentFile=/opt/tattoo-randevu/backend/.env
+Environment="PATH=/opt/tattoo-randevu/venv/bin"
+
+# Socket bind avoids host port collisions with other systems.
+Environment="GUNICORN_BIND=unix:/run/tattoo-randevu/gunicorn.sock"
+Environment="GUNICORN_WORKERS=4"
+Environment="GUNICORN_THREADS=2"
+Environment="GUNICORN_TIMEOUT=120"
+Environment="GUNICORN_MAX_REQUESTS=1000"
+Environment="GUNICORN_MAX_REQUESTS_JITTER=50"
+
+ExecStartPre=/bin/mkdir -p /run/tattoo-randevu
+ExecStartPre=/bin/chown tattooapp:www-data /run/tattoo-randevu
+ExecStartPre=/bin/chmod 750 /run/tattoo-randevu
+ExecStart=/opt/tattoo-randevu/venv/bin/gunicorn -c /opt/tattoo-randevu/backend/gunicorn.conf.py app:app
+Restart=always
+RestartSec=5
+KillSignal=SIGQUIT
+TimeoutStopSec=30
+
+[Install]
+WantedBy=multi-user.target

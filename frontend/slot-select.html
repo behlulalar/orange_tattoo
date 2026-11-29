@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Saat Seçimi — Orange Tattoo Gallery</title>
+  <link rel="icon" type="image/png" href="img/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      min-height: 100dvh;
+      background: #111;
+      color: #fff;
+      font-family: 'Montserrat', sans-serif;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 32px max(16px, env(safe-area-inset-right)) 48px max(16px, env(safe-area-inset-left));
+      overflow-x: hidden;
+      max-width: 100%;
+    }
+
+    .slot-page {
+      width: 100%;
+      max-width: 700px;
+    }
+
+    .page-header {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+    .page-header .logo {
+      width: 54px;
+      height: 54px;
+      object-fit: contain;
+      margin-bottom: 10px;
+      filter: invert(1);
+    }
+    .page-header h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2rem;
+      letter-spacing: 2px;
+      color: #fff;
+    }
+    .page-header p {
+      color: rgba(255,255,255,0.5);
+      font-size: 0.85rem;
+      margin-top: 4px;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.06);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 16px;
+      padding: 28px;
+      margin-bottom: 16px;
+    }
+
+    .card h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.3rem;
+      letter-spacing: 1.5px;
+      color: #fff;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .card h2 i { font-size: 1rem; opacity: 0.7; }
+
+    .offer-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .meta-badge {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.8);
+    }
+    .meta-badge span { color: #fff; font-weight: 600; }
+    .meta-badge--price {
+      background: rgba(201, 162, 39, 0.15);
+      border-color: rgba(201, 162, 39, 0.4);
+    }
+    .meta-badge--price span { color: #c9a227; font-size: 1rem; }
+
+    .date-row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+    .date-row label {
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.6);
+      font-weight: 600;
+    }
+    select#date-select {
+      flex: 1;
+      min-width: 0;
+      width: 100%;
+      max-width: 100%;
+      padding: 12px 14px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 10px;
+      color: #fff;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 16px;
+    }
+    select#date-select option { background: #1a1a1a; }
+
+    .btn-primary {
+      padding: 10px 22px;
+      background: #fff;
+      border: none;
+      border-radius: 10px;
+      color: #000;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: opacity .2s;
+    }
+    .btn-primary:hover { opacity: 0.88; }
+    .btn-primary:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    .slots-title {
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.5);
+      margin-bottom: 14px;
+    }
+
+    .slot-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .slot-btn {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 10px;
+      color: #fff;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 10px 8px;
+      cursor: pointer;
+      transition: background .15s, border-color .15s;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      line-height: 1.2;
+    }
+    .slot-start {
+      font-size: 1rem;
+      font-weight: 700;
+    }
+    .slot-end {
+      font-size: 0.75rem;
+      opacity: 0.55;
+      font-weight: 400;
+    }
+    .slot-btn:hover { background: rgba(255,255,255,0.12); }
+    .slot-btn.selected {
+      background: #fff;
+      color: #000;
+      border-color: #fff;
+    }
+    .slot-btn.selected .slot-end { opacity: 0.5; }
+    .slot-btn.selected-block {
+      background: rgba(255,255,255,0.25);
+      border: 2px solid rgba(255,255,255,0.7);
+      color: #fff;
+      font-weight: 700;
+      cursor: default;
+      box-shadow: 0 0 0 1px rgba(255,255,255,0.2);
+    }
+    .slot-btn.booked {
+      background: rgba(220, 50, 50, 0.18);
+      border-color: rgba(220, 50, 50, 0.45);
+      color: rgba(255, 100, 100, 0.8);
+      cursor: not-allowed;
+      opacity: 0.75;
+    }
+    .slot-btn.booked .slot-start { text-decoration: line-through; }
+    .slot-btn.unavailable {
+      background: rgba(255,255,255,0.03);
+      border-color: rgba(255,255,255,0.07);
+      color: rgba(255,255,255,0.2);
+      cursor: not-allowed;
+    }
+
+    .error-msg {
+      color: #ff7070;
+      font-size: 0.85rem;
+      margin-top: 10px;
+      display: none;
+    }
+
+    /* Loading / Success states */
+    #loading-state { text-align: center; padding: 48px 0; }
+    #loading-state .spinner {
+      width: 36px; height: 36px;
+      border: 3px solid rgba(255,255,255,0.15);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin .8s linear infinite;
+      margin: 0 auto 16px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    #error-state {
+      text-align: center;
+      padding: 48px 20px;
+      color: #ff7070;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    #error-state i { font-size: 2.5rem; margin-bottom: 16px; opacity: 0.8; }
+
+    #success-state {
+      text-align: center;
+      padding: 48px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    #success-state i { font-size: 3rem; color: #6fffc0; margin-bottom: 16px; }
+    #success-state h2 { font-family: 'Bebas Neue', sans-serif; font-size: 1.8rem; letter-spacing: 2px; margin-bottom: 10px; }
+    #success-state p { color: rgba(255,255,255,0.6); font-size: 0.9rem; }
+
+    @media (max-width: 500px) {
+      body { padding: 24px 12px 40px; }
+      .card { padding: 20px 16px; }
+      .date-row { flex-direction: column; align-items: stretch; }
+      .date-row .btn-primary { width: 100%; min-height: 48px; font-size: 16px; }
+      .slot-grid { grid-template-columns: repeat(2, 1fr); }
+      .slot-btn { min-height: 48px; font-size: 15px; padding: 12px 8px; }
+    }
+  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="site-theme.css?v=1" />
+</head>
+<body>
+  <div class="slot-page">
+
+    <div class="page-header">
+      <img src="img/logo-orange.png" alt="Orange Tattoo Gallery" class="logo" />
+      <h1>Saat Seçimi</h1>
+      <p>Orange Tattoo Gallery</p>
+    </div>
+
+    <!-- Loading -->
+    <div id="loading-state" class="card">
+      <div class="spinner"></div>
+      <p style="color:rgba(255,255,255,0.5);font-size:0.9rem;">Teklif bilgileri yükleniyor...</p>
+    </div>
+
+    <!-- Error (invalid / expired link) -->
+    <div id="error-state" class="card" style="display:none;">
+      <i class="fas fa-exclamation-circle"></i>
+      <h2 id="error-title" style="font-family:'Bebas Neue',sans-serif;font-size:1.5rem;letter-spacing:1px;margin-bottom:8px;"></h2>
+      <p id="error-desc" style="color:rgba(255,255,255,0.5);font-size:0.9rem;"></p>
+    </div>
+
+    <!-- Main booking UI -->
+    <div id="main-ui" style="display:none;">
+      <!-- Offer info -->
+      <div class="card">
+        <h2><i class="fas fa-info-circle"></i> Teklif Detayları</h2>
+        <div class="offer-meta" id="offer-meta"></div>
+      </div>
+
+      <!-- Date + slot selection -->
+      <div class="card">
+        <h2><i class="fas fa-calendar-alt"></i> Tarih & Saat Seçin</h2>
+        <div class="date-row">
+          <label for="date-select">Tarih</label>
+          <select id="date-select"></select>
+          <button id="load-slots-btn" class="btn-primary" type="button">Saatleri Göster</button>
+        </div>
+
+        <div id="slots-wrap" style="display:none;">
+          <p class="slots-title" id="slots-title"></p>
+          <div class="slot-grid" id="slots-grid"></div>
+          <button id="confirm-btn" class="btn-primary" type="button" disabled>Seçimi Onayla</button>
+          <div class="error-msg" id="slot-error"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Success -->
+    <div id="success-state" class="card" style="display:none;">
+      <i class="fas fa-check-circle"></i>
+      <h2>Randevunuz Oluşturuldu!</h2>
+      <p id="success-detail"></p>
+    </div>
+
+  </div>
+
+  <script src="slot-select.js?v=20260608203000"></script>
+
+  <footer style="
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    padding: 10px 18px;
+    pointer-events: none;
+    z-index: 10;
+  ">
+    <p style="margin:0; font-size:0.8rem; color:rgba(150,150,150,0.5); font-family:'Montserrat',sans-serif;">
+      Created by <a href="https://behtechlabs.com/" target="_blank" rel="noopener noreferrer"
+        style="color:rgba(201,162,39,0.65); text-decoration:none; font-weight:500; pointer-events:all;">BehTech</a>
+    </p>
+  </footer>
+</body>
+</html>

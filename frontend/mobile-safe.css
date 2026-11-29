@@ -1,0 +1,266 @@
+/* =============================================
+   MOBILE-SAFE — tüm paneller (randevu, admin, müşteri)
+   Yatay kayma ve iOS odak zoom'unu önler
+   ============================================= */
+
+html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    overflow-x: hidden;
+    width: 100%;
+}
+
+body {
+    overflow-x: hidden;
+    max-width: 100%;
+}
+
+/* iOS Safari: 16px altı input odakta sayfayı zoomlar (OTP kutuları hariç) */
+input[type="text"]:not(.otp-field):not(.otp-field-visible),
+input[type="tel"]:not(.otp-field):not(.otp-field-visible),
+input[type="email"],
+input[type="password"],
+input[type="number"],
+input[type="search"],
+input[type="date"],
+input[type="time"],
+input[type="url"],
+select,
+textarea {
+    font-size: 16px;
+}
+
+.booking-page,
+.customer-panel,
+#dashboard-page,
+#login-page,
+.page,
+.slot-page {
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+.booking-left,
+.main-content {
+    max-width: 100%;
+}
+
+.stepper,
+#date-buttons,
+.calendar-scroll-container,
+.sch-table-scroll,
+.apt-table-wrap {
+    max-width: 100%;
+}
+
+img,
+video,
+svg {
+    max-width: 100%;
+    height: auto;
+}
+
+button,
+a,
+.primary-btn,
+.secondary-btn,
+.apt-status-btn,
+.style-btn,
+.size-btn,
+.region-btn,
+.slot-btn,
+.filter-btn,
+.nav-item,
+.date-btn,
+.time-slot,
+.artist-card {
+    touch-action: manipulation;
+}
+
+#verify-modal,
+#customer-login-modal,
+#customer-verify-modal {
+    width: min(92vw, 400px) !important;
+    max-width: 400px !important;
+    box-sizing: border-box;
+}
+
+@media (max-width: 768px) {
+    /* Taşma önleme — yalnızca mobil (masaüstüne dokunmaz) */
+    .booking-center .step-content,
+    #artist-section,
+    #tattoo-config-section,
+    #tattoo-details-section,
+    #customer-info-section,
+    #service-section,
+    #datetime-section,
+    #payment-section,
+    #confirmation-section {
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+
+    /* Telefon adımı kartı — kompakt, success-modal boyutuna yakın */
+    .booking-center.booking-center-phone {
+        width: 100%;
+        max-width: min(92vw, 340px);
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .booking-center .step-content-phone {
+        width: 100%;
+        padding: 18px 16px 16px;
+        border-radius: 14px;
+    }
+
+    .booking-center .step-content-phone h2 {
+        font-size: 1.05rem;
+        margin-bottom: 8px;
+    }
+
+    .booking-center .step-content-phone .divider {
+        width: 72px;
+        margin-bottom: 14px;
+    }
+
+    .booking-center .step-content-phone .auth-modal-form {
+        width: 100%;
+        align-items: stretch;
+    }
+
+    .booking-center .step-content-phone label,
+    .booking-center .step-content-phone .help-text {
+        max-width: 100%;
+    }
+
+    .booking-center .step-content-phone .auth-phone-wrap {
+        max-width: 100%;
+    }
+
+    .booking-center .step-content-phone .primary-btn {
+        width: 100%;
+        max-width: 100%;
+        margin-top: 14px;
+        padding: 12px 18px;
+    }
+
+    .booking-center .step-content {
+        padding: 20px 16px 18px;
+    }
+
+    .tattoo-config-section {
+        max-width: 100% !important;
+    }
+
+    .style-btn,
+    .size-btn,
+    .region-btn,
+    .config-alt-btn {
+        font-size: 14px;
+        padding: 14px 18px;
+        min-height: 48px;
+    }
+
+    #phone,
+    .phone-prefix,
+    .phone-check-btn {
+        font-size: 16px;
+    }
+
+    #verify-modal .otp-field-visible,
+    #customer-verify-modal .otp-field-visible {
+        font-size: 22px !important;
+        letter-spacing: 0.34em !important;
+    }
+
+    .primary-btn,
+    .login-btn,
+    .new-appointment-btn {
+        font-size: 16px;
+        min-height: 48px;
+    }
+
+    .main-content {
+        overflow-x: hidden;
+        padding-left: max(16px, env(safe-area-inset-left, 0px));
+        padding-right: max(16px, env(safe-area-inset-right, 0px));
+    }
+
+    .appointments-grid {
+        grid-template-columns: 1fr !important;
+    }
+
+    .apt-table-wrap {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .calendar-scroll-container,
+    .sch-table-scroll {
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .content-header h1 {
+        font-size: 1.5rem;
+        word-break: break-word;
+    }
+
+    .filter-btn {
+        font-size: 15px;
+        min-height: 44px;
+    }
+
+    .appointment-card {
+        padding: 18px;
+    }
+
+    .appointment-card:hover {
+        transform: none;
+    }
+}
+
+@media (max-width: 600px) {
+    .booking-center.booking-center-phone {
+        max-width: min(94vw, 300px);
+    }
+
+    .booking-center .step-content-phone {
+        padding: 16px 14px 14px;
+    }
+
+    .booking-center .step-content-phone h2 {
+        font-size: 1rem;
+    }
+
+    .booking-left {
+        padding-left: max(12px, env(safe-area-inset-left, 0px));
+        padding-right: max(12px, env(safe-area-inset-right, 0px));
+    }
+
+    .stepper {
+        width: 100%;
+        max-width: 100%;
+        padding-bottom: 4px;
+    }
+
+    .button-group {
+        flex-direction: column;
+    }
+
+    .button-group .primary-btn,
+    .button-group .secondary-btn {
+        width: 100%;
+    }
+}
+
+@media (hover: none) {
+    .hamburger-btn:hover {
+        transform: none;
+    }
+
+    .sidebar-item:hover,
+    .artist-card:hover {
+        transform: none;
+    }
+}

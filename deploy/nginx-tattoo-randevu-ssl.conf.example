@@ -1,0 +1,36 @@
+# tattoo.behlulalar.online → /opt/tattoo-randevu (Orange Tattoo Gallery)
+# ASLA tattoo.roof.behlulalar.online eklemeyin — o roof-tattoo.conf'ta
+
+server {
+    listen 443 ssl http2;
+    listen [::]:443 ssl http2;
+    server_name tattoo.behlulalar.online;
+
+    ssl_certificate /etc/letsencrypt/live/tattoo.behlulalar.online/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/tattoo.behlulalar.online/privkey.pem;
+    include /etc/letsencrypt/options-ssl-nginx.conf;
+    ssl_dhparam /etc/letsencrypt/ssl-dhparams.pem;
+
+    root /opt/tattoo-randevu/frontend;
+    index index.html;
+
+    location / {
+        try_files $uri $uri/ /index.html;
+    }
+
+    location /api/ {
+        proxy_pass http://unix:/run/tattoo-randevu/gunicorn.sock:;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_read_timeout 120;
+    }
+}
+
+server {
+    listen 80;
+    listen [::]:80;
+    server_name tattoo.behlulalar.online;
+    return 301 https://$host$request_uri;
+}

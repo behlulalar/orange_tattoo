@@ -1,0 +1,253 @@
+/* =============================================
+   ORANGE TATTOO GALLERY — ortak tema
+   (müşteri paneli, admin paneli, saat seçimi sayfası)
+   Her sayfada kendi CSS'inden SONRA yüklenir.
+   Geri almak için <link href="site-theme.css"> satırını silin.
+   ============================================= */
+
+:root {
+    --og: #FF6B1A;
+    --og-hot: #ff8540;
+    --og-soft: rgba(255, 107, 26, 0.14);
+    --og-line: rgba(255, 107, 26, 0.5);
+    --paper: #f4ede4;
+    --muted: rgba(244, 237, 228, 0.55);
+    --hair: rgba(244, 237, 228, 0.12);
+
+    /* sayfaların kendi değişkenlerini turuncu temaya çek */
+    --accent: #FF6B1A;
+    --accent-hover: #ff8540;
+    --text-primary: #f4ede4;
+    --text-secondary: rgba(244, 237, 228, 0.62);
+    --text-muted: rgba(244, 237, 228, 0.38);
+    --border: rgba(244, 237, 228, 0.12);
+    --glass-border: rgba(244, 237, 228, 0.12);
+    --radius: 6px;
+    --font-ui: 'Inter', system-ui, -apple-system, sans-serif;
+    --font-display: 'Anton', 'Arial Narrow', Impact, sans-serif;
+}
+
+body {
+    font-family: var(--font-ui);
+    background:
+        radial-gradient(1000px 520px at 85% -10%, rgba(255, 107, 26, 0.10), transparent 60%),
+        radial-gradient(800px 460px at -10% 110%, rgba(255, 107, 26, 0.07), transparent 60%),
+        #0b0907 !important;
+    color: var(--paper);
+}
+
+/* Başlıklar */
+h1, h2, h3, .page-title, .section-title {
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+/* Logo: yuvarlak */
+img[src*="logo-orange"] {
+    border-radius: 50% !important;
+    object-fit: cover;
+    background: #111;
+}
+
+/* Footer: BehTech turuncu */
+.page-footer a,
+footer a,
+a[href*="behtechlabs"] {
+    color: var(--og) !important;
+    text-decoration: none;
+}
+
+/* ---------- Ana butonlar: turuncu zemin, koyu yazı ---------- */
+.primary-btn,
+.btn-primary,
+.new-appointment-btn,
+.save-btn,
+.login-btn,
+.add-btn,
+.manual-appt-actions .btn-primary,
+.visual-upload-btn,
+#add-adjustment-btn,
+.staff-card-actions .action-btn.primary {
+    background: var(--og) !important;
+    background-image: none !important;
+    color: #1a0f07 !important;
+    border: none !important;
+    border-radius: 4px !important;
+    font-family: var(--font-ui);
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    transition: background 0.2s, transform 0.15s;
+}
+
+.primary-btn:hover,
+.btn-primary:hover,
+.new-appointment-btn:hover,
+.save-btn:hover,
+.login-btn:hover,
+.add-btn:hover,
+.manual-appt-actions .btn-primary:hover,
+.visual-upload-btn:hover,
+#add-adjustment-btn:hover,
+.staff-card-actions .action-btn.primary:hover {
+    background: var(--og-hot) !important;
+    color: #1a0f07 !important;
+}
+
+.primary-btn:disabled,
+.btn-primary:disabled {
+    background: rgba(244, 237, 228, 0.1) !important;
+    color: rgba(244, 237, 228, 0.35) !important;
+}
+
+.primary-btn i, .btn-primary i, .new-appointment-btn i, .save-btn i, .login-btn i, .add-btn i {
+    color: inherit !important;
+}
+
+/* ---------- Menü / sekme seçili durumu: turuncu çizgi + soft zemin ---------- */
+.nav-item.active {
+    background: var(--og-soft) !important;
+    border-color: transparent !important;
+    box-shadow: inset 3px 0 0 var(--og) !important;
+    color: var(--paper) !important;
+}
+
+.nav-item.active i,
+.nav-item.active .nav-icon {
+    color: var(--og) !important;
+}
+
+.filter-btn.active,
+.view-toggle-btn.active,
+.view-btn.active {
+    background: var(--og) !important;
+    color: #1a0f07 !important;
+    border-color: var(--og) !important;
+}
+
+.filter-btn.active i,
+.view-toggle-btn.active i,
+.view-btn.active i {
+    color: inherit !important;
+}
+
+.appointment-card::before,
+.apt-date-card::before {
+    background: var(--og) !important;
+}
+
+/* ---------- Kartlar ---------- */
+.card,
+.stat-card,
+.appointment-card,
+.apt-date-card,
+.modal-content,
+.modal,
+.login-card,
+.login-box {
+    border-radius: 6px !important;
+    border-color: var(--hair) !important;
+}
+
+/* ---------- Giriş alanları ---------- */
+input[type="text"],
+input[type="tel"],
+input[type="password"],
+input[type="email"],
+input[type="number"],
+input[type="date"],
+input[type="time"],
+select,
+textarea {
+    font-family: var(--font-ui);
+    border-radius: 4px !important;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--og) !important;
+    box-shadow: 0 0 0 3px rgba(255, 107, 26, 0.18) !important;
+    outline: none !important;
+}
+
+/* ---------- Üst başlık / sayfa başlığı ikonları ---------- */
+.page-header h1 i,
+.content-header h1 i,
+h1 i {
+    color: var(--og);
+}
+
+/* ---------- Scrollbar ---------- */
+::-webkit-scrollbar-thumb:hover {
+    background: var(--og) !important;
+}
+
+/* =============================================
+   SAAT SEÇİMİ SAYFASI
+   ============================================= */
+.slot-page .card {
+    background: rgba(14, 11, 9, 0.72) !important;
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid var(--hair) !important;
+    border-radius: 6px !important;
+}
+
+.slot-page .card h2 {
+    font-family: var(--font-display);
+    letter-spacing: 0.06em;
+}
+
+.slot-page .card h2 i {
+    color: var(--og);
+}
+
+.meta-badge {
+    border-radius: 4px !important;
+    border: 1px solid var(--hair) !important;
+    background: rgba(244, 237, 228, 0.04) !important;
+}
+
+.meta-badge--price {
+    border-color: var(--og-line) !important;
+    background: var(--og-soft) !important;
+}
+
+.meta-badge--price span {
+    color: var(--og) !important;
+}
+
+.slot-btn {
+    border-radius: 4px !important;
+    border: 1px solid var(--hair) !important;
+    background: rgba(244, 237, 228, 0.04) !important;
+    color: var(--paper) !important;
+    transition: border-color 0.2s, background 0.2s;
+}
+
+.slot-btn:hover:not(.booked):not(.unavailable) {
+    border-color: var(--og-line) !important;
+    background: var(--og-soft) !important;
+}
+
+.slot-btn.selected,
+.slot-btn.selected-block {
+    background: var(--og) !important;
+    border-color: var(--og) !important;
+    color: #1a0f07 !important;
+}
+
+.slot-btn.selected .slot-end,
+.slot-btn.selected .slot-start {
+    color: #1a0f07 !important;
+}
+
+#loading-state .spinner {
+    border-top-color: var(--og) !important;
+}
+
+#success-state i {
+    color: var(--og) !important;
+}
