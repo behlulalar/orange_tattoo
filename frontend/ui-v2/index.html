@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orange Tattoo — Müşteri Paneli</title>
+<meta name="theme-color" content="#0a0908">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="is-loading">
+
+<!-- ========== ÖN YÜKLEYİCİ ========== -->
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="loader__half loader__half--t"></div>
+  <div class="loader__half loader__half--b"></div>
+  <div class="loader__inner">
+    <svg class="loader__ring" viewBox="0 0 120 120"><circle cx="60" cy="60" r="54"/></svg>
+    <span class="loader__word">ORANGE</span>
+    <span class="loader__count mono" id="loaderCount">000</span>
+  </div>
+</div>
+
+<!-- ========== EFEKT KATMANLARI ========== -->
+<canvas id="fx" aria-hidden="true"></canvas>
+<div class="cursor" id="cursor" aria-hidden="true"><span class="cursor__dot"></span><span class="cursor__ring"><em id="cursorLabel"></em></span></div>
+<div class="grain" aria-hidden="true"></div>
+
+<!-- kayan portfolyo duvarı -->
+<div class="drift" id="drift" aria-hidden="true"></div>
+<div class="shade" aria-hidden="true"></div>
+
+<!-- ========== ÜST BAR ========== -->
+<header class="top">
+  <a class="top__brand" href="#" aria-label="Orange Tattoo">
+    <img src="assets/img/t01.jpg" alt="">
+    <span><b>Orange</b> Tattoo Gallery</span>
+  </a>
+  <nav class="top__meta mono">
+    <span class="dot-live"></span><span>Dövme &amp; <span lang="en">Piercing</span></span>
+    <span class="sep">/</span><span>Serdivan, Sakarya</span>
+    <span class="sep">/</span><a href="https://www.instagram.com/orange.tatto/" target="_blank" rel="noopener" data-cursor="Instagram">@orange.tatto</a>
+  </nav>
+</header>
+
+<main class="layout">
+
+  <!-- ========== SAHNE ========== -->
+  <section class="hero">
+    <p class="eyebrow mono reveal-up">Randevu sistemi <i></i> 2026</p>
+
+    <h1 class="kinetic" aria-label="Kalıcı olan sanat">
+      <span class="kinetic__line" data-split>KALICI</span>
+      <span class="kinetic__line"><em class="serif" data-split>olan</em> <span data-split class="outline">SANAT</span></span>
+    </h1>
+
+    <p class="hero__lead reveal-up">Realizmden renkli işlere, ilk çizgiden son gölgeye kadar.
+      Randevunu oluşturmadan önce numaranı doğrula. Gerisini birlikte planlayalım.</p>
+
+    <!-- stüdyo kamerası: sanatçı -->
+    <figure class="cam" id="cam">
+      <video class="cam__v is-on" src="assets/video/artist-semira.mp4" poster="assets/video/artist-semira.jpg" muted playsinline preload="auto" aria-label="Semira stüdyoda dövme yaparken"></video>
+      <video class="cam__v" src="assets/video/artist-sevgi.mp4" poster="assets/video/artist-sevgi.jpg" muted playsinline preload="auto" aria-label="Sevgi stüdyoda dövme yaparken"></video>
+      <div class="cam__scan" aria-hidden="true"></div>
+      <span class="cam__corner cam__corner--tl" aria-hidden="true"></span>
+      <span class="cam__corner cam__corner--tr" aria-hidden="true"></span>
+      <span class="cam__corner cam__corner--bl" aria-hidden="true"></span>
+      <span class="cam__corner cam__corner--br" aria-hidden="true"></span>
+
+      <div class="cam__hud mono">
+        <span class="cam__rec"><i></i><span id="camLabel">Stüdyo · Cam 01</span></span>
+        <span class="cam__clock" id="camClock">00:00:00</span>
+      </div>
+
+      <div class="cam__tabs" role="tablist" aria-label="Sanatçılar">
+        <button class="cam__tab is-on" role="tab" aria-selected="true" data-cursor="İzle"><span class="mono">01 · Semira</span><i><b></b></i></button>
+        <button class="cam__tab" role="tab" aria-selected="false" data-cursor="İzle"><span class="mono">02 · Sevgi</span><i><b></b></i></button>
+      </div>
+
+      <figcaption class="cam__artist is-on">
+        <span class="status mono"><i></i>Masada</span>
+        <strong class="cam__name"><span data-split-n>Semira</span></strong>
+        <span class="cam__role">Kurucu &amp; dövme sanatçısı</span>
+        <span class="cam__tags mono">6 yıl · Realizm · Black &amp; grey</span>
+        <a class="cam__ig mono" lang="en" href="https://www.instagram.com/semira.tats/" target="_blank" rel="noopener" data-cursor="Profil">@semira.tats ↗</a>
+      </figcaption>
+      <figcaption class="cam__artist">
+        <span class="status mono"><i></i>Masada</span>
+        <strong class="cam__name"><span data-split-n>Sevgi</span></strong>
+        <span class="cam__role">Dövme sanatçısı</span>
+        <span class="cam__tags mono" lang="en">Fine line · Lettering · Red ink</span>
+        <a class="cam__ig mono" lang="en" href="https://www.instagram.com/sevgi.tats/" target="_blank" rel="noopener" data-cursor="Profil">@sevgi.tats ↗</a>
+      </figcaption>
+
+      <!-- köşe penceresi: son işler -->
+      <div class="reel" id="reel" data-cursor="Sonraki">
+        <div class="reel__bars"><span><i></i></span><span><i></i></span></div>
+        <video class="reel__v is-on" src="assets/video/reel-closeups.mp4" poster="assets/video/reel-closeups.jpg" muted playsinline preload="auto"></video>
+        <video class="reel__v" src="assets/video/reel-portfolio.mp4" poster="assets/video/reel-portfolio.jpg" muted playsinline preload="auto"></video>
+        <div class="reel__cap">
+          <span class="mono" id="reelIdx">01 / 02</span>
+          <span class="serif" id="reelTitle">Yakın plan</span>
+        </div>
+      </div>
+    </figure>
+
+    <ul class="artists reveal-up">
+      <li><span class="mono">Stüdyo</span><b>Serdivan, Sakarya</b></li>
+      <li><a href="https://www.instagram.com/orange.tatto/" target="_blank" rel="noopener" data-cursor="Instagram"><span class="mono">Portfolyo</span><b>@orange.tatto</b></a></li>
+    </ul>
+  </section>
+
+  <!-- ========== PANEL ========== -->
+  <aside class="panel" id="panel">
+    <div class="panel__border" aria-hidden="true"></div>
+    <div class="panel__glow" aria-hidden="true"></div>
+
+    <div class="panel__head">
+      <div>
+        <span class="mono muted">Müşteri paneli</span>
+        <strong class="panel__title">Hesabını doğrula</strong>
+      </div>
+      <span class="stepcount mono"><b id="stepNow">01</b><i>/03</i></span>
+    </div>
+
+    <div class="progress" aria-hidden="true"><span class="is-on"></span><span></span><span></span></div>
+
+    <div class="views">
+
+      <!-- 1 — iletişim -->
+      <form class="view is-active" id="vContact" novalidate>
+        <h2 class="view__h"><span data-split-w>Numaranı</span> <em class="serif" data-split-w>doğrula.</em></h2>
+        <p class="view__p">Tek kullanımlık kodu SMS ile göndereceğiz. Randevu onayı ve hatırlatmalar bu numaraya gelir.</p>
+
+        <div class="fld">
+          <input id="name" type="text" autocomplete="name" placeholder=" " required>
+          <label for="name">Ad soyad</label>
+          <span class="fld__line"></span>
+        </div>
+
+        <div class="fld fld--phone" id="phoneFld">
+          <button type="button" class="cc" tabindex="-1" aria-label="Ülke kodu Türkiye +90"><span class="cc__flag" aria-hidden="true"></span>+90</button>
+          <input id="phone" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder=" " maxlength="13" required>
+          <label for="phone">Cep telefonu</label>
+          <span class="fld__line"></span>
+          <span class="fld__ok" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M4 10.5l4 4 8-9"/></svg></span>
+        </div>
+        <p class="err" id="phoneErr" role="alert"></p>
+
+        <label class="switch">
+          <input type="checkbox" id="consent">
+          <span class="switch__track"><span class="switch__knob"></span></span>
+          <span class="switch__txt"><a href="#" data-cursor="Oku">KVKK aydınlatma metnini</a> okudum, benimle iletişime geçilmesini onaylıyorum.</span>
+        </label>
+
+        <button class="btn" id="sendBtn" type="submit" disabled>
+          <span class="btn__fill"></span>
+          <span class="btn__label">Doğrulama kodu gönder</span>
+          <span class="btn__arrow"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </button>
+      </form>
+
+      <!-- 2 — kod -->
+      <form class="view" id="vOtp" novalidate>
+        <h2 class="view__h"><span data-split-w>Kodu</span> <em class="serif" data-split-w>gir.</em></h2>
+        <p class="view__p"><b id="sentTo">+90 5xx xxx xx xx</b> numarasına 6 haneli kod gönderildi.
+          <button type="button" class="tlink" id="editPhone">Değiştir</button></p>
+
+        <div class="otp" id="otp" role="group" aria-label="Doğrulama kodu">
+          <input inputmode="numeric" maxlength="1" autocomplete="one-time-code" aria-label="Hane 1">
+          <input inputmode="numeric" maxlength="1" aria-label="Hane 2">
+          <input inputmode="numeric" maxlength="1" aria-label="Hane 3">
+          <input inputmode="numeric" maxlength="1" aria-label="Hane 4">
+          <input inputmode="numeric" maxlength="1" aria-label="Hane 5">
+          <input inputmode="numeric" maxlength="1" aria-label="Hane 6">
+        </div>
+        <p class="err" id="otpErr" role="alert"></p>
+
+        <div class="resend">
+          <svg class="timer" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15.5"/><circle id="timerArc" cx="18" cy="18" r="15.5"/></svg>
+          <span class="mono" id="timerTxt">0:60</span>
+          <button type="button" class="tlink" id="resendBtn" disabled>Kodu tekrar gönder</button>
+        </div>
+
+        <button class="btn" id="verifyBtn" type="submit" disabled>
+          <span class="btn__fill"></span>
+          <span class="btn__label">Doğrula</span>
+          <span class="btn__arrow"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </button>
+      </form>
+
+      <!-- 3 — tamam -->
+      <div class="view" id="vDone">
+        <div class="badge">
+          <svg viewBox="0 0 80 80" aria-hidden="true">
+            <circle class="badge__c" cx="40" cy="40" r="36"/>
+            <path class="badge__p" d="M25 41l10 10 20-22"/>
+          </svg>
+        </div>
+        <h2 class="view__h"><span data-split-w>Hoş geldin,</span> <em class="serif" id="helloName" data-split-w>dostum.</em></h2>
+        <p class="view__p">Numaran doğrulandı. Sıradaki adımda fikrini, bölgeyi ve sana uyan günü seçeceğiz.</p>
+        <dl class="summary">
+          <div><dt class="mono">Telefon</dt><dd id="sumPhone">—</dd><span class="pill">Doğrulandı</span></div>
+          <div><dt class="mono">Stüdyo</dt><dd>Serdivan, Sakarya</dd></div>
+        </dl>
+        <button class="btn" id="toBooking" type="button">
+          <span class="btn__fill"></span>
+          <span class="btn__label">Randevu oluştur</span>
+          <span class="btn__arrow"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="panel__foot mono">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+      <span>Numaran yalnızca randevu iletişimi için kullanılır</span>
+    </div>
+  </aside>
+</main>
+
+<!-- alt şerit -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker__track" id="ticker">
+    <span>Realizm</span><i>✦</i><span class="serif" lang="en">black &amp; grey</span><i>✦</i><span>Renkli</span><i>✦</i><span class="serif">japon</span><i>✦</i><span>Portre</span><i>✦</i><span class="serif" lang="en">fine line</span><i>✦</i><span lang="en">Piercing</span><i>✦</i>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
