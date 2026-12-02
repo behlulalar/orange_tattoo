@@ -10,11 +10,13 @@ Kalıcı yetki: Kullanıcı aşağıdaki commit / push / PR / sunucu deploy adı
    - `main` üzerindeysek: commit → `git push origin main`.
    - Bir feature/fix branch'indeysek (kullanıcı bazı işlerde branch ile çalışıyor): commit → branch'i push et → yoksa PR aç → CI/live testlerin geçmesini bekle (`gh pr checks`) → CI yeşilken sunucuya gönder. PR'ı kendim **merge etmem**; merge kullanıcıda.
    - Hangi branch'te olduğumuza bakıp ona göre davran; branch'i sormadan değiştirme. `main`'deyken ve iş branch gerektirecek kadar büyükse önce branch aç.
-4. **Sunucuya gönderme:** Push'tan sonra (branch'te CI geçtikten sonra) değişen dosyaları sunucuya gönder, servisi yeniden başlat, health kontrolü yap.
-   - Sunucu: `root@45.141.150.48`, uygulama dizini: `/opt/tattoo-randevu`, domain: `tattoo.behlulalar.online`, servis: `tattoo-randevu-backend`.
-   - Sadece değişen dosyaları gönder (frontend değiştiyse `frontend/`, backend değiştiyse ilgili `backend/*.py`).
-   - **`backend/.env` dosyasını sunucuya GÖNDERME / ezme.** `deploy/rsync-to-server.sh` yerel `.env`'i de gönderiyor ve `--delete` kullanıyor, ayrıca interaktif onay istiyor; bu yüzden onu olduğu gibi çalıştırma. Elle rsync/scp kullan; `--exclude '.git/' --exclude 'venv/' --exclude 'backend/.venv/' --exclude 'backend/.env*' --exclude 'backend/backups/' --exclude 'backend/*.log' --exclude 'backend/__pycache__/' --exclude '.DS_Store'` hariç tutmaları şart. Yeni dosyayı silmek için `--delete` ancak hedef netse kullan.
-   - Backend değiştiyse: `ssh root@45.141.150.48 "systemctl restart tattoo-randevu-backend"` sonra `curl -s --resolve tattoo.behlulalar.online:443:127.0.0.1 https://tattoo.behlulalar.online/api/health -k` (sunucuda) ile doğrula.
+4. **Sunucuya gönderme:** Push'tan sonra (branch'te CI geçtikten sonra) değişen dosyaları sunucuya gönder ve doğrula. GERÇEK canlı düzen (sunucudan doğrulandı, 2026-12-02):
+   - Sunucu: `root@45.141.150.48` (SSH anahtarıyla, `-o BatchMode=yes`). Canlı domain: **`https://orange.behlulalar.online`**.
+   - **Frontend** statik: nginx `root /opt/orange-tattoo/frontend`. Deploy: `rsync -az --exclude '.DS_Store' frontend/ root@45.141.150.48:/opt/orange-tattoo/frontend/` (`--delete` kullanma). Restart gerekmez. CSS/JS değişince `index.html` içindeki `?v=` sürümünü artır (cache).
+   - **Backend** Docker: `/opt/orange-tattoo` içinde `docker-compose.yml` (servisler `backend` + `db` postgres:16), backend `127.0.0.1:18700→3000`, nginx `/api/`'yi oraya proxy'ler. Backend kodu `/opt/orange-tattoo/backend/` altında ve image'a build ediliyor; backend değişince dosyayı rsync et, sonra sunucuda `cd /opt/orange-tattoo && docker compose up -d --build backend`. `.env.app` ve `.env.db` sunucuda kalır, asla ezme/gönderme.
+   - Doğrulama: `curl -s https://orange.behlulalar.online/api/health` ve değişen dosyanın canlıdan geldiğini curl ile kontrol et.
+   - Aynı sunucuda başka projeler var (`aurora`, `behtech-*`, `sector7`, `evolution-api`): sadece `/opt/orange-tattoo` ve orange nginx/docker projesine dokun.
+   - **ESKİ BİLGİ (kullanma):** `/opt/tattoo-randevu`, `tattoo-randevu-backend` systemd servisi, `tattoo.behlulalar.online` ve `deploy/rsync-to-server.sh` bu sunucuda YOK/geçersiz (script ayrıca yerel `.env`'i gönderip `--delete` yapıyor).
    - Yeni DB migration gerekiyorsa sunucuda otomatik çalıştırma; önce kullanıcıya söyle.
 5. **Raporlama:** Sonunda kısaca: ne commit'lendi, hangi branch/PR, CI durumu, sunucuya ne gitti, health sonucu. Başarısız olan adımı saklama, açıkça yaz.
 
@@ -44,7 +46,7 @@ Orange Tattoo Gallery için dövme randevu sistemi. Kod tabanı berber/kuaför r
 - API adresi: yerelde `:8000` statik sunucu → backend `:3000` (`localStorage.API_BASE_URL` ile override), canlıda aynı origin.
 
 ### Deploy
-- `deploy/` altında rsync, nginx, systemd scriptleri. Sunucu Ubuntu + Nginx + systemd. Detay: `DEPLOY_SERVER_GUIDE.md` (içindeki eski yerel yol `Dövme_Randevu_Sistemi` artık geçerli değil).
+- Canlı: Docker compose + nginx (yukarıdaki madde 4). `deploy/` ve `DEPLOY_SERVER_GUIDE.md` eski systemd/`tattoo.behlulalar.online` kurulumunu anlatır, güncel değildir.
 - Yerel kurulum ve DB bootstrap: `README.md` (`migrations/bootstrap_tattoo_db.sql`).
 
 ## Bilinen riskler / dikkat
