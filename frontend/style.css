@@ -577,7 +577,8 @@ button{font:inherit;color:inherit}
 .otp input{font-size:34px}
 .ref strong{font-size:32px;letter-spacing:.08em}
 .artist__ph{font-size:22px;letter-spacing:.04em}
-.loader__word{font-size:40px;letter-spacing:.04em;white-space:nowrap;max-width:170px}
+.loader__word{font-size:40px;line-height:1;letter-spacing:.04em;white-space:nowrap;text-align:center}
+.loader__word small{display:block;margin-top:8px;font-size:15px;letter-spacing:.2em;padding-left:.2em;color:var(--or-2)}
 .btn,.chip,.ghost b,.artist__t b{font-weight:500}
 .fld--phone input,.fld--code input{font-weight:500}
 .hero__lead{max-width:38ch}
