@@ -4613,3 +4613,28 @@ input:checked+.slider:before {
         grid-template-columns: 1fr;
     }
 }
+/* =============================================
+   ADMIN ARKA PLAN — blurlu portföy kolajı
+   ============================================= */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    background: url("img/admin-bg.jpg") center / cover no-repeat;
+    filter: none;
+    transform: translateZ(0);
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: rgba(0, 0, 0, 0.12); /* okunabilirlik için koyu katman */
+    pointer-events: none;
+}
+
+.login-container {
+    background: transparent;
+}
