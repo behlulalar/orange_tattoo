@@ -27,14 +27,12 @@ const tenDigits = p => p.replace(/\D/g, '').slice(-10);
 const api = {
   sendCode: phone => post('/api/send-code', { phone: tenDigits(phone) }),
   customerLogin: (phone, code) => post('/api/customer/login', { phone: tenDigits(phone), code }),
-  async verifyCode(phone, code) {
-    const res = await post('/api/verify-code', { phone: tenDigits(phone), code });
-    if (res.ok) {
-      const name = ($('#name')?.value || '').trim().split(/\s+/);
-      const reg = await post('/api/register-customer', { phone: tenDigits(phone), name: name[0] || null, surname: name.slice(1).join(' ') || null });
-      if (reg.data && reg.data.customer) localStorage.setItem('customerData', JSON.stringify(reg.data.customer));
-    }
-    return res;
+  verifyCode: (phone, code) => post('/api/verify-code', { phone: tenDigits(phone), code }),
+  async saveName(phone, fullName) {
+    const parts = fullName.trim().split(/\s+/);
+    const reg = await post('/api/register-customer', { phone: tenDigits(phone), name: parts[0] || null, surname: parts.slice(1).join(' ') || null });
+    if (reg.ok && reg.data && reg.data.customer) localStorage.setItem('customerData', JSON.stringify(reg.data.customer));
+    return reg;
   }
 };
 
@@ -297,11 +295,12 @@ requestAnimationFrame(loop);
 /* =====================================================================
    FORM AKIŞI
    ===================================================================== */
-const views = { 1: $('#vContact'), 2: $('#vOtp'), 3: $('#vDone'), 4: $('#vArtist'), 5: $('#vConfig'), 6: $('#vSent') };
-const TITLES = { 1: 'Hesabını doğrula', 2: 'Kodu onayla', 3: 'Doğrulama tamam', 4: 'Sanatçı seçimi', 5: 'Dövme detayları', 6: 'Talep alındı' };
+const views = { 1: $('#vContact'), 2: $('#vOtp'), name: $('#vName'), 3: $('#vDone'), 4: $('#vArtist'), 5: $('#vConfig'), 6: $('#vSent') };
+const TITLES = { 1: 'Hesabını doğrula', 2: 'Kodu onayla', name: 'Seni tanıyalım', 3: 'Doğrulama tamam', 4: 'Sanatçı seçimi', 5: 'Dövme detayları', 6: 'Talep alındı' };
 let step = 1;
-function goStep(n) {
-  const from = views[step], to = views[n];
+function goStep(key) {
+  const n = key === 'name' ? 2 : key;   // ad görünümü 2. adımın parçası
+  const from = views[step], to = views[key];
   from.classList.remove('is-active');
   from.classList.add('is-leaving');
   setTimeout(() => {
@@ -314,14 +313,14 @@ function goStep(n) {
     sn.textContent = '0' + n;
     sn.animate([{ transform: 'translateY(8px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 350, easing: 'cubic-bezier(.16,1,.3,1)' });
   };
-  $('.panel__title').textContent = (n === 1 && loginMode) ? 'Müşteri girişi' : TITLES[n];
+  $('.panel__title').textContent = (n === 1 && loginMode) ? 'Müşteri girişi' : TITLES[key];
   document.querySelector('.layout').classList.toggle('is-wide', n >= 4 && n <= 5);
   $('#panel').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'nearest' });
-  step = n;
+  step = key;
 }
 
 /* --- adım 1 --- */
-const nameEl = $('#name'), phoneEl = $('#phone'), consentEl = $('#consent');
+const nameEl = $('#name'), nameErr = $('#nameErr'), nameBtn = $('#nameBtn'), phoneEl = $('#phone'), consentEl = $('#consent');
 const phoneFld = $('#phoneFld'), phoneErr = $('#phoneErr'), sendBtn = $('#sendBtn');
 const digits = v => v.replace(/\D/g, '');
 const fmt = d => [d.slice(0, 3), d.slice(3, 6), d.slice(6, 8), d.slice(8, 10)].filter(Boolean).join(' ');
@@ -330,11 +329,10 @@ function showErr(el, msg) { el.textContent = msg; el.classList.toggle('is-on', !
 let loginMode = false;
 function refresh() {
   phoneFld.classList.toggle('is-valid', phoneOk());
-  sendBtn.disabled = loginMode ? !phoneOk() : !(nameEl.value.trim().length > 1 && phoneOk() && consentEl.checked);
+  sendBtn.disabled = loginMode ? !phoneOk() : !(phoneOk() && consentEl.checked);
 }
 function setMode(login) {
   loginMode = login;
-  $('#nameFld').hidden = login;
   $('#consentRow').hidden = login;
   $('#contactLead').textContent = login
     ? 'Randevu aldığın telefon numarasını gir; doğrulama kodunu göndereceğiz.'
@@ -364,7 +362,7 @@ phoneEl.addEventListener('blur', () => {
   const d = digits(phoneEl.value);
   if (d && !phoneOk()) showErr(phoneErr, d[0] !== '5' ? 'Cep numarası 5 ile başlamalı.' : 'Numara eksik görünüyor.');
 });
-nameEl.addEventListener('input', refresh);
+nameEl.addEventListener('input', () => { nameBtn.disabled = nameEl.value.trim().length < 2; showErr(nameErr, ''); });
 consentEl.addEventListener('change', refresh);
 $('.switch__txt a').addEventListener('click', e => e.preventDefault());
 
@@ -443,18 +441,41 @@ views[2].addEventListener('submit', async e => {
     location.href = 'customer-panel.html';
     return;
   }
-  const first = nameEl.value.trim().split(/\s+/)[0] || 'dostum';
+  await wait(500);
+  const known = res.data && res.data.customer;
+  if (known && (known.name || '').trim()) {
+    // Daha önce kayıtlı: ad soyadı tekrar sorma
+    localStorage.setItem('customerData', JSON.stringify({ ...known, phone: tenDigits(phoneE164) }));
+    finishVerify(known.name);
+  } else {
+    goStep('name');
+    setTimeout(() => nameEl.focus(), 520);
+  }
+});
+
+views.name.addEventListener('submit', async e => {
+  e.preventDefault();
+  const full = nameEl.value.trim();
+  if (full.length < 2) { showErr(nameErr, 'Adını yaz.'); return; }
+  nameBtn.classList.add('is-loading'); nameBtn.disabled = true;
+  const reg = await api.saveName(phoneE164, full).catch(() => ({ ok: false }));
+  nameBtn.classList.remove('is-loading'); nameBtn.disabled = false;
+  if (!reg.ok) { showErr(nameErr, 'Kaydedilemedi, tekrar dene.'); return; }
+  finishVerify(full.split(/\s+/)[0]);
+});
+
+function finishVerify(fullName) {
+  const first = (fullName || '').trim().split(/\s+/)[0] || 'dostum';
   const hello = $('#helloName');
   hello.dataset.splitW = ''; hello.textContent = first + '.';
   split(hello, $$('.char', $('#vDone .view__h')).length);
   $('#sumPhone').textContent = '+90 ' + phoneEl.value;
-  await wait(500);
   goStep(3);
   setTimeout(() => {
     const b = $('#vDone .badge').getBoundingClientRect();
     inkBurst(b.left + b.width / 2, b.top + b.height / 2);
   }, 900);
-});
+}
 
 $('#editPhone').addEventListener('click', () => {
   clearInterval(timerId);

@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261202b">
+<link rel="stylesheet" href="style.css?v=20261202c">
 </head>
 <body class="is-loading">
 
@@ -134,12 +134,6 @@
         <h2 class="view__h"><span data-split-w>Numaranı</span> <em class="serif" data-split-w>doğrula.</em></h2>
         <p class="view__p" id="contactLead">Tek kullanımlık kodu göndereceğiz. Randevu onayı ve hatırlatmalar bu numaraya gelir.</p>
 
-        <div class="fld" id="nameFld">
-          <input id="name" type="text" autocomplete="name" placeholder=" " required>
-          <label for="name">Ad soyad</label>
-          <span class="fld__line"></span>
-        </div>
-
         <div class="fld fld--phone" id="phoneFld">
           <button type="button" class="cc" tabindex="-1" aria-label="Ülke kodu Türkiye +90"><span class="cc__flag" aria-hidden="true"></span>+90</button>
           <input id="phone" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder=" " maxlength="13" required>
@@ -188,6 +182,23 @@
         <button class="btn" id="verifyBtn" type="submit" disabled>
           <span class="btn__fill"></span>
           <span class="btn__label">Doğrula</span>
+          <span class="btn__arrow"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </button>
+      </form>
+
+      <!-- 2b — ad soyad (yalnızca kayıtlı adı olmayan numaralar için) -->
+      <form class="view" id="vName" novalidate>
+        <h2 class="view__h"><span data-split-w>Seni</span> <em class="serif" data-split-w>tanıyalım.</em></h2>
+        <p class="view__p">Numaran doğrulandı. Randevunda kullanacağımız adını ve soyadını yaz; bir daha sormayacağız.</p>
+        <div class="fld" id="nameFld">
+          <input id="name" type="text" autocomplete="name" placeholder=" " required>
+          <label for="name">Ad soyad</label>
+          <span class="fld__line"></span>
+        </div>
+        <p class="err" id="nameErr" role="alert"></p>
+        <button class="btn" id="nameBtn" type="submit" disabled>
+          <span class="btn__fill"></span>
+          <span class="btn__label">Devam</span>
           <span class="btn__arrow"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         </button>
       </form>
@@ -317,6 +328,6 @@
   </div>
 </div>
 
-<script src="app.js?v=20261201b"></script>
+<script src="app.js?v=20261202c"></script>
 </body>
 </html>
