@@ -175,10 +175,6 @@ panel.addEventListener('pointermove', e => {
   panel.style.setProperty('--py', (e.clientY - r.top) + 'px');
 });
 
-/* ---------- alt şerit ---------- */
-const ticker = $('#ticker');
-ticker.innerHTML += ticker.innerHTML + ticker.innerHTML;
-let tx = 0;
 
 /* ---------- parçacık efekti ---------- */
 const fx = $('#fx'), ctx = fx.getContext('2d');
@@ -233,10 +229,6 @@ function loop(now) {
     });
     document.documentElement.style.setProperty('--sx', mouse.x + 'px');
     document.documentElement.style.setProperty('--sy', mouse.y + 'px');
-
-    const tw = ticker.scrollWidth / 3;
-    tx -= .6 * dt * boost; if (tx <= -tw) tx += tw;
-    ticker.style.transform = `translate3d(${tx}px,0,0)`;
 
     ang = (ang + .55 * dt) % 360;
     pBorder.style.setProperty('--ang', ang + 'deg');

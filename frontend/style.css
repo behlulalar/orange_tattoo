@@ -303,14 +303,6 @@ button{font:inherit;color:inherit}
 .panel__foot{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:20px;padding-top:16px;border-top:1px solid var(--line);color:var(--mute);font-size:10px}
 .panel__foot svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.8}
 
-/* ---------- alt şerit ---------- */
-.ticker{position:fixed;left:0;right:0;bottom:0;z-index:6;height:44px;overflow:hidden;border-top:1px solid var(--line);
-  background:rgba(10,9,8,.7);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:flex;align-items:center}
-.ticker__track{display:flex;align-items:center;gap:28px;white-space:nowrap;padding-left:28px;will-change:transform}
-.ticker span{font:400 15px/1 var(--font);letter-spacing:.06em;text-transform:uppercase;color:#d8cfc4}
-.ticker span.serif{font-family:var(--font);font-size:19px;letter-spacing:0;color:var(--or-2);text-transform:none}
-.ticker i{font-style:normal;color:var(--or);font-size:10px}
-
 /* ---------- duyarlı ---------- */
 @media (max-width: 1100px){
   .reel{right:-10px;width:200px}
@@ -564,7 +556,7 @@ button{font:inherit;color:inherit}
 /* =====================================================================
    TİPOGRAFİ: başlıklar Bebas Neue, gövde/etiketler Space Grotesk
    ===================================================================== */
-.kinetic,.loader__word,.cam__name,.ticker span,.otp input,.ref strong,.artist__ph,.view__h,.view__h em,.serif,.kinetic em{
+.kinetic,.loader__word,.cam__name,.otp input,.ref strong,.artist__ph,.view__h,.view__h em,.serif,.kinetic em{
   font-family:var(--font-head);font-weight:400;font-style:normal}
 .mono,.cursor__ring em{font-weight:500}
 .kinetic{font-size:clamp(66px,9vw,151px);line-height:.86;letter-spacing:.005em}
@@ -572,8 +564,6 @@ button{font:inherit;color:inherit}
 .view__h{font-size:clamp(36px,3.2vw,46px);line-height:1;letter-spacing:.01em;text-transform:uppercase}
 .view__h em{font-size:1em}
 .cam__name{font-size:clamp(40px,4vw,59px);text-transform:uppercase;letter-spacing:.01em}
-/* alt kayan şerit: sitenin gövde fontu (Space Grotesk) */
-.ticker span,.ticker span.serif{font-family:var(--font);font-weight:500;font-size:14px;letter-spacing:.08em;text-transform:uppercase}
 .otp input{font-size:34px}
 .ref strong{font-size:32px;letter-spacing:.08em}
 .artist__ph{font-size:22px;letter-spacing:.04em}
