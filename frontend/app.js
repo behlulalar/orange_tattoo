@@ -195,11 +195,45 @@ function inkBurst(x, y) {
     parts.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, life: 1, r: 2 + Math.random() * 7, kind: 'ink', hue: ['255,106,26', '255,138,61', '95,211,141', '243,236,227'][i % 4] });
   }
 }
+const CONFETTI = ['255,106,26', '255,138,61', '95,211,141', '243,236,227', '255,220,120', '255,90,140'];
+function firework(x, y, n = 64) {
+  const hue = CONFETTI[Math.floor(Math.random() * CONFETTI.length)];
+  for (let i = 0; i < n; i++) {
+    const a = (i / n) * Math.PI * 2 + Math.random() * .1, s = 3 + Math.random() * 6;
+    parts.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, life: 1, r: 1.5 + Math.random() * 2.2, kind: 'spark', hue });
+  }
+}
+function confettiRain(n = 140) {
+  for (let i = 0; i < n; i++) {
+    parts.push({ x: Math.random() * innerWidth, y: -20 - Math.random() * innerHeight * .5, vx: (Math.random() - .5) * 3, vy: 2 + Math.random() * 4,
+      life: 1, r: 4 + Math.random() * 5, kind: 'confetti', rot: Math.random() * 6.28, vr: (Math.random() - .5) * .35, hue: CONFETTI[i % CONFETTI.length] });
+  }
+}
+// Ekranın tamamını kaplayan kutlama: havai fişekler + konfeti yağmuru
+function celebrate() {
+  if (reduced) return;
+  confettiRain(160);
+  for (let i = 0; i < 9; i++) {
+    setTimeout(() => {
+      firework(innerWidth * (.12 + Math.random() * .76), innerHeight * (.15 + Math.random() * .45), 70);
+      if (i % 3 === 0) confettiRain(50);
+    }, i * 380);
+  }
+  setTimeout(() => inkBurst(innerWidth / 2, innerHeight / 2), 200);
+}
 function drawFx() {
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   ctx.clearRect(0, 0, innerWidth, innerHeight);
   parts = parts.filter(p => p.life > 0);
   for (const p of parts) {
+    if (p.kind === 'confetti') {
+      p.x += p.vx + Math.sin(p.rot) * 1.2; p.y += p.vy; p.rot += p.vr; p.vy = Math.min(p.vy + .02, 6);
+      if (p.y > innerHeight + 20) p.life = 0;
+      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+      ctx.fillStyle = `rgba(${p.hue},1)`; ctx.fillRect(-p.r, -p.r * .5, p.r * 2, p.r);
+      ctx.restore();
+      continue;
+    }
     p.x += p.vx; p.y += p.vy;
     p.vx *= p.kind === 'ink' ? .93 : .95; p.vy = p.vy * (p.kind === 'ink' ? .93 : .95) + (p.kind === 'spark' ? .18 : .05);
     p.life -= p.kind === 'ink' ? .012 : .022;
@@ -727,10 +761,7 @@ function showSent(data) {
       : 'Referans görselin varsa sanatçıya WhatsApp\'tan iletebilirsin. Mesaj kutusu hazır dolar.';
   }
   goStep(6);
-  setTimeout(() => {
-    const b = $('#vSent .badge').getBoundingClientRect();
-    inkBurst(b.left + b.width / 2, b.top + b.height / 2);
-  }, 900);
+  setTimeout(celebrate, 700);
 }
 $('#refCopy').addEventListener('click', async e => {
   const t = e.currentTarget, ref = $('#refCode').textContent;
