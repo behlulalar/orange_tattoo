@@ -210,13 +210,18 @@ function confettiRain(n = 140) {
   }
 }
 // Ekranın tamamını kaplayan kutlama: havai fişekler + konfeti yağmuru
+let celebrating = false;
 function celebrate() {
   if (reduced) return;
-  confettiRain(160);
+  // Akıcılık için: kutlama sürerken arka plan videoları ve kayan sütunlar durur
+  celebrating = true;
+  document.querySelectorAll('video').forEach(v => v.pause());
+  setTimeout(() => { celebrating = false; const v = vids[rIdx]; if (v) v.play().catch(() => {}); const c = camVids[aIdx]; if (c) c.play().catch(() => {}); }, 5500);
+  confettiRain(110);
   for (let i = 0; i < 9; i++) {
     setTimeout(() => {
       firework(innerWidth * (.12 + Math.random() * .76), innerHeight * (.15 + Math.random() * .45), 70);
-      if (i % 3 === 0) confettiRain(50);
+      if (i % 4 === 0) confettiRain(30);
     }, i * 380);
   }
   setTimeout(() => inkBurst(innerWidth / 2, innerHeight / 2), 200);
@@ -229,9 +234,10 @@ function drawFx() {
     if (p.kind === 'confetti') {
       p.x += p.vx + Math.sin(p.rot) * 1.2; p.y += p.vy; p.rot += p.vr; p.vy = Math.min(p.vy + .02, 6);
       if (p.y > innerHeight + 20) p.life = 0;
-      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+      const c = Math.cos(p.rot), sn = Math.sin(p.rot);
+      ctx.setTransform(dpr * c, dpr * sn, -dpr * sn, dpr * c, p.x * dpr, p.y * dpr);
       ctx.fillStyle = `rgba(${p.hue},1)`; ctx.fillRect(-p.r, -p.r * .5, p.r * 2, p.r);
-      ctx.restore();
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       continue;
     }
     p.x += p.vx; p.y += p.vy;
@@ -252,7 +258,7 @@ function loop(now) {
   mouse.px = mouse.x; mouse.py = mouse.y;
   const boost = 1 + clamp(Math.hypot(mouse.vx, mouse.vy) * .06, 0, 3);
 
-  if (!reduced) {
+  if (!reduced && !celebrating) {
     const nx = (mouse.x / innerWidth - .5), ny = (mouse.y / innerHeight - .5);
     cols.forEach((c, i) => {
       const h = c.el.scrollHeight / 2;
@@ -285,37 +291,14 @@ function loop(now) {
 }
 requestAnimationFrame(loop);
 
-/* ---------- ön yükleyici ---------- */
+/* ---------- açılış (yükleme ekranı yok) ---------- */
 (async function boot() {
-  const loader = $('#loader'), count = $('#loaderCount'), ringEl = $('.loader__ring circle');
-  const assets = [...[...vids, ...camVids].map(v => new Promise(r => { if (v.readyState >= 3) r(); else { v.addEventListener('canplaythrough', r, { once: true }); v.addEventListener('error', r, { once: true }); } })),
-    document.fonts ? document.fonts.ready : Promise.resolve()];
-  let loaded = 0; assets.forEach(p => p.then(() => loaded++));
-  const cap = Promise.race([Promise.all(assets), wait(4000)]);
-  let shown = 0, done = false;
-  cap.then(() => { done = true; });
-  const minTime = reduced ? 0 : 1400, t0 = performance.now();
-  await new Promise(res => {
-    (function tick() {
-      const target = done && performance.now() - t0 > minTime ? 100 : Math.min(92, (loaded / assets.length) * 70 + (performance.now() - t0) / minTime * 30);
-      shown = lerp(shown, target, .12);
-      if (target === 100 && shown > 99.4) shown = 100;
-      const n = Math.round(shown);
-      count.textContent = String(n).padStart(3, '0');
-      ringEl.style.setProperty('--ring', 339.3 * (1 - n / 100));
-      loader.style.setProperty('--p', n + '%');
-      n >= 100 ? res() : requestAnimationFrame(tick);
-    })();
-  });
-  await wait(250);
-  loader.classList.add('is-done');
   document.body.classList.remove('is-loading');
-  await wait(350);
+  await wait(60);
   document.body.classList.add('is-in');
   playReel(0);
   showArtist(0);
   setTimeout(() => cam.style.setProperty('--cd', '150ms'), 3000);
-  setTimeout(() => loader.remove(), 1400);
 })();
 
 /* =====================================================================
