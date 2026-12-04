@@ -2545,3 +2545,32 @@ $('sidebar-overlay')?.addEventListener('click', (e) => {
   toggleSidebar();
 });
 
+
+// =========================
+// ÜST MENÜ: "Diğer" açılır menüsü (admin-v2)
+// =========================
+(function initNavMore() {
+  const wrap = document.getElementById('nav-more');
+  const btn = document.getElementById('nav-more-btn');
+  if (!wrap || !btn) return;
+
+  const setOpen = (open) => {
+    wrap.classList.toggle('open', open);
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  };
+  const syncActive = () => {
+    wrap.classList.toggle('has-active', !!wrap.querySelector('.nav-item.active'));
+  };
+
+  btn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    setOpen(!wrap.classList.contains('open'));
+  });
+  document.addEventListener('click', (e) => {
+    if (!wrap.contains(e.target) || e.target.closest('.nav-item')) setOpen(false);
+  });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
+
+  new MutationObserver(syncActive).observe(wrap, { subtree: true, attributes: true, attributeFilter: ['class'] });
+  syncActive();
+})();

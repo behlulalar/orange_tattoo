@@ -1,0 +1,807 @@
+/* =============================================
+   ORANGE TATTOO — Admin v2 (üst menü / editoryal)
+   admin.css + site-theme.css'ten SONRA yüklenir.
+   Geri almak için sp-admin-x7k.html'deki bu <link> satırını silin.
+   Düzen değişiklikleri yalnızca masaüstünde (>768px) geçerlidir;
+   mobilde eski çekmece menü aynen çalışır.
+   ============================================= */
+
+:root {
+    --v2-bg: #0a0908;
+    --v2-bg2: #110f0d;
+    --v2-panel: #12100e;
+    --v2-line: rgba(255, 240, 225, .09);
+    --v2-line2: rgba(255, 240, 225, .16);
+    --v2-txt: #f3ece3;
+    --v2-mute: #8f857a;
+    --v2-or: #ff6a1a;
+    --v2-or2: #ff8a3d;
+    --v2-ordim: rgba(255, 106, 26, .14);
+    --v2-bar-h: 68px;
+
+    --font-ui: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+    --font-display: 'Bebas Neue', 'Arial Narrow', Impact, sans-serif;
+}
+
+body {
+    font-family: var(--font-ui);
+    background: var(--v2-bg) !important;
+    color: var(--v2-txt);
+}
+
+/* Başlıklar: Bebas Neue (müşteri sitesiyle aynı) */
+h1, h2, h3, .page-title, .section-title {
+    font-family: var(--font-display);
+    letter-spacing: .04em;
+}
+
+/* ---------- Genel kart / panel cilası ---------- */
+.stat-card,
+.card,
+.appointment-card,
+.apt-date-card {
+    background: var(--v2-panel) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    border: 1px solid var(--v2-line) !important;
+    border-radius: 16px !important;
+}
+
+.stat-card:hover {
+    transform: none;
+    box-shadow: none;
+    border-color: var(--v2-line2) !important;
+}
+
+.modal-content, .modal {
+    border-radius: 18px !important;
+}
+
+.date-badge {
+    background: var(--v2-panel);
+    border: 1px solid var(--v2-line);
+    border-radius: 99px;
+    color: var(--v2-mute);
+}
+
+.filter-btn {
+    border-radius: 99px !important;
+}
+
+/* Tablolar */
+table th {
+    font-weight: 500;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    font-size: .72rem;
+    color: var(--v2-mute);
+}
+
+/* "Diğer" menüsü masaüstü dışında düz liste gibi davranır */
+.nav-more { display: contents; }
+.nav-more-btn { display: none; }
+.nav-more-menu { display: contents; }
+
+/* =============================================
+   MASAÜSTÜ DÜZENİ: sol menü -> üst bar
+   ============================================= */
+@media (min-width: 769px) {
+
+    .hamburger-btn,
+    .sidebar-overlay,
+    .main-header { display: none !important; }
+
+    /* ----- Üst bar ----- */
+    .sidebar {
+        top: 0; left: 0; right: 0;
+        width: 100%;
+        height: var(--v2-bar-h);
+        flex-direction: row;
+        align-items: center;
+        gap: 22px;
+        padding: 0 20px;
+        background: rgba(17, 15, 13, .86);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        border-right: 0;
+        border-bottom: 1px solid var(--v2-line);
+        overflow: visible;
+    }
+
+    .sidebar-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 0;
+        border: 0;
+        text-align: left;
+        flex: none;
+    }
+    .sidebar-logo { width: 36px; height: 36px; max-width: none; margin: 0; }
+    .sidebar-header h2 {
+        font-size: 1.7rem;
+        letter-spacing: .08em;
+        color: var(--v2-txt);
+        line-height: 1;
+        text-transform: uppercase;
+    }
+    .sidebar-header h2::after { content: '.'; color: var(--v2-or); }
+
+    /* ----- Hap menü ----- */
+    .sidebar-nav {
+        flex: 0 1 auto;
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        padding: 4px;
+        overflow: visible;
+        background: var(--v2-panel);
+        border: 1px solid var(--v2-line);
+        border-radius: 99px;
+        min-width: 0;
+    }
+
+    .nav-item {
+        position: relative;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 15px;
+        margin: 0;
+        border-radius: 99px;
+        border: 0 !important;
+        font-size: .86rem;
+        font-weight: 500;
+        white-space: nowrap;
+        color: var(--v2-mute);
+        transition: background .2s, color .2s;
+    }
+    .nav-item:hover {
+        background: rgba(255, 240, 225, .06);
+        color: var(--v2-txt);
+        border: 0;
+    }
+    .nav-item .nav-icon { font-size: .82rem; opacity: .8; }
+    .nav-item.active {
+        background: var(--v2-txt) !important;
+        color: #0a0908 !important;
+        box-shadow: none !important;
+        font-weight: 600;
+    }
+    .nav-item.active i,
+    .nav-item.active .nav-icon { color: #0a0908 !important; opacity: 1; }
+
+    .nav-item .badge {
+        margin-left: 2px;
+        background: var(--v2-or);
+        color: #0a0908;
+        font-size: .68rem;
+        padding: 1px 7px;
+        border-radius: 99px;
+        font-weight: 700;
+    }
+
+    /* ----- "Diğer" açılır menü ----- */
+    .nav-more { display: block; position: relative; }
+    .nav-more-btn {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 15px;
+        border: 0;
+        border-radius: 99px;
+        background: transparent;
+        color: var(--v2-mute);
+        font: 500 .86rem var(--font-ui);
+        cursor: pointer;
+        white-space: nowrap;
+    }
+    .nav-more-btn:hover,
+    .nav-more.open .nav-more-btn { background: rgba(255, 240, 225, .06); color: var(--v2-txt); }
+    .nav-more.has-active .nav-more-btn { background: var(--v2-txt); color: #0a0908; font-weight: 600; }
+
+    .nav-more-menu {
+        display: none;
+        position: absolute;
+        top: calc(100% + 12px);
+        left: 50%;
+        transform: translateX(-50%);
+        min-width: 230px;
+        padding: 8px;
+        background: var(--v2-bg2);
+        border: 1px solid var(--v2-line2);
+        border-radius: 16px;
+        box-shadow: 0 18px 50px rgba(0, 0, 0, .6);
+        flex-direction: column;
+        gap: 2px;
+        z-index: 200;
+    }
+    .nav-more.open .nav-more-menu { display: flex; }
+    .nav-more-menu .nav-item {
+        border-radius: 10px;
+        padding: 10px 12px;
+        width: 100%;
+    }
+
+    /* ----- Sağ taraf: kullanıcı + çıkış ----- */
+    .sidebar-footer {
+        margin-left: auto;
+        padding: 0;
+        border: 0;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex: none;
+    }
+    .user-info { margin: 0; gap: 10px; }
+    .user-avatar {
+        width: 36px; height: 36px;
+        background: linear-gradient(135deg, var(--v2-or), #7a2d00);
+        color: #0a0908;
+        font-size: 1rem;
+    }
+    .user-avatar img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+    .user-details #user-name { font-size: .85rem; font-weight: 600; line-height: 1.2; }
+    .user-role { font-size: .7rem; }
+    .profile-edit-icon { display: none; }
+
+    .sidebar-footer-actions { gap: 8px; }
+    .theme-toggle-btn { width: 36px; height: 36px; background: var(--v2-panel); border-color: var(--v2-line); }
+    /* Çıkış: yalnızca ikon (yer kazanmak için) */
+    .sidebar-footer-actions .logout-btn {
+        flex: none;
+        width: 36px; height: 36px;
+        padding: 0;
+        display: flex; align-items: center; justify-content: center;
+        gap: 0;
+        border-radius: 50%;
+        border-color: var(--v2-line);
+        background: var(--v2-panel);
+        font-size: 0;
+        line-height: 1;
+    }
+    .sidebar-footer-actions .logout-btn i {
+        font-size: .95rem; margin: 0; width: 1em; text-align: center; line-height: 1;
+    }
+    /* Tema ikonu: satır içi margin-left'i sıfırla, ortala */
+    .sidebar-footer-actions .theme-toggle-btn { display: flex; align-items: center; justify-content: center; padding: 0; }
+    .sidebar-footer-actions .theme-toggle-btn i {
+        margin: 0 !important; width: 1em; text-align: center; line-height: 1;
+    }
+    .sidebar-footer-actions .theme-toggle-btn:hover { transform: none; }
+    .nav-item .nav-icon { width: 16px; text-align: center; }
+
+    /* Manuel Randevu: sağ üstte sabit turuncu buton */
+    .sidebar-footer .nav-cta {
+        background: var(--v2-or) !important;
+        color: #0a0908 !important;
+        font-weight: 700;
+        padding: 9px 18px;
+        flex: none;
+    }
+    .sidebar-footer .nav-cta i,
+    .sidebar-footer .nav-cta .nav-icon { color: #0a0908 !important; opacity: 1; }
+    .sidebar-footer .nav-cta:hover { background: var(--v2-or2) !important; color: #0a0908 !important; }
+
+    /* ----- İçerik ----- */
+    .main-content {
+        min-width: 0;
+        margin-left: 0;
+        padding: calc(var(--v2-bar-h) + 28px) 20px 50px;
+        width: 100%;
+        max-width: none;
+        margin-inline: 0;
+    }
+
+    /* Başlık: editoryal, iri */
+    .section-header {
+        align-items: flex-end;
+        margin-bottom: 28px;
+        padding-bottom: 6px;
+    }
+    .section-header h1 {
+        font-size: clamp(2.8rem, 5vw, 4.6rem);
+        line-height: .95;
+        letter-spacing: .02em;
+        text-transform: uppercase;
+    }
+    .section-header h1 i { display: none; }
+    .section-header h2 { color: var(--v2-mute); }
+
+    /* Stat kartları: ferah şerit */
+    .stats-grid {
+        gap: 0;
+        margin-bottom: 34px;
+        border-top: 1px solid var(--v2-line);
+        border-bottom: 1px solid var(--v2-line);
+    }
+    .stats-grid .stat-card {
+        background: transparent !important;
+        border: 0 !important;
+        border-radius: 0 !important;
+        border-right: 1px solid var(--v2-line) !important;
+        padding: 22px 26px;
+        gap: 0;
+    }
+    .stats-grid .stat-card:last-child { border-right: 0 !important; }
+    .stats-grid .stat-icon { display: none; }
+    .stats-grid .stat-info { flex-direction: column-reverse; }
+    .stats-grid .stat-value {
+        font-size: 3rem;
+        line-height: 1.05;
+        font-weight: 400;
+        letter-spacing: .02em;
+    }
+    .stats-grid .stat-label {
+        margin: 0 0 2px;
+        font-size: .7rem;
+        letter-spacing: .1em;
+        text-transform: uppercase;
+        color: var(--v2-mute);
+    }
+    .stats-grid .stat-card.warning .stat-value { color: var(--v2-or2); }
+}
+
+/* Taşmayı önle: geniş tablo/listeler kendi içinde kayar, sayfa yana taşmaz */
+@media (min-width: 769px) {
+    .main-content table { display: block; max-width: 100%; overflow-x: auto; }
+    .main-content img, .main-content video { max-width: 100%; }
+}
+
+/* Dashboard'daki çift buton: artık üst barda sabit */
+@media (min-width: 769px) {
+    #open-manual-appointment-btn-dash,
+    .section-header .manual-appt-btn { display: none; }
+}
+
+/* Genişlik azaldıkça menü kademeli sadeleşir; hiçbir genişlikte taşmaz */
+@media (min-width: 769px) and (max-width: 1700px) {
+    .nav-item:not(.nav-cta) .nav-icon,
+    .nav-more-btn i { display: none; }
+    .nav-more-menu .nav-item .nav-icon { display: inline-block; }
+    .nav-item, .nav-more-btn { padding: 8px 13px; }
+}
+@media (min-width: 769px) and (max-width: 1500px) {
+    .user-details { display: none; }
+    .sidebar { gap: 16px; padding: 0 20px; }
+}
+@media (min-width: 769px) and (max-width: 1320px) {
+    .sidebar-header h2 { display: none; }
+}
+
+@media (min-width: 769px) and (max-width: 1200px) {
+    .sidebar { gap: 10px; padding: 0 14px; }
+    .nav-item, .nav-more-btn { padding: 7px 9px; font-size: .8rem; }
+    .nav-item .badge { padding: 0 6px; }
+    .sidebar-footer .nav-cta { padding: 9px 13px; }
+    .user-info { display: none; }
+}
+@media (min-width: 769px) and (max-width: 900px) {
+    .sidebar-nav { gap: 0; padding: 3px; }
+    .nav-item, .nav-more-btn { padding: 7px 7px; font-size: .76rem; }
+    .sidebar-footer { gap: 6px; }
+    .sidebar-footer-actions { gap: 6px; }
+    .theme-toggle-btn, .sidebar-footer-actions .logout-btn { width: 32px; height: 32px; }
+}
+@media (min-width: 769px) and (max-width: 1050px) {
+    .sidebar { gap: 10px; padding: 0 12px; }
+    .nav-item, .nav-more-btn { padding: 7px 9px; font-size: .8rem; }
+    .sidebar-footer .nav-cta span:last-child { display: none; }
+    .sidebar-footer .nav-cta { padding: 9px 12px; }
+    .user-avatar { display: none; }
+}
+
+@media (min-width: 769px) and (max-width: 860px) {
+    .sidebar-header { display: none; }
+    .sidebar { gap: 8px; padding: 0 8px; }
+    .nav-item, .nav-more-btn { padding: 7px 6px; }
+}
+
+/* Tema butonu kaldırıldı; boş kalan üst şerit gizli */
+.main-header { display: none !important; }
+
+/* =============================================
+   RANDEVULAR SAYFASI — B dili (satır listesi)
+   Yalnızca masaüstü; mobil kart görünümü aynen kalır.
+   ============================================= */
+@media (min-width: 769px) {
+
+    /* ----- Filtre çubuğu ----- */
+    .filters { gap: 10px; margin-bottom: 30px; padding-bottom: 22px; border-bottom: 1px solid var(--v2-line); }
+    .filter-group label { color: var(--v2-mute); font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; }
+    .filter-group label i { display: none; }
+    .filter-group select,
+    .filter-group input {
+        background: var(--v2-panel);
+        border: 1px solid var(--v2-line);
+        border-radius: 99px;
+        padding: 9px 16px;
+        color: var(--v2-txt);
+        font-family: var(--font-ui);
+    }
+    .filter-group input[type="date"] { border-radius: 12px; }
+    .filter-group select:focus, .filter-group input:focus { border-color: var(--v2-or); }
+    .filters .filter-btn { padding: 9px 20px; font-weight: 600; }
+    .filters .filter-btn.secondary { border-color: var(--v2-line2); color: var(--v2-txt); background: transparent; }
+    .filters .filter-btn.secondary:hover { background: var(--v2-panel); }
+    .view-toggle { margin-left: auto; background: var(--v2-panel); border: 1px solid var(--v2-line); border-radius: 99px; padding: 3px; }
+    .view-btn { border-radius: 99px; padding: 7px 14px; font-size: .9rem; }
+    .view-btn.active { background: var(--v2-txt) !important; color: #0a0908 !important; }
+
+    /* ----- Gün başlığı ----- */
+    .apt-date-group { margin-bottom: 34px; }
+    .apt-date-card {
+        margin-bottom: 4px; gap: 18px; align-items: baseline;
+        background: transparent !important; border: 0 !important; border-radius: 0 !important;
+        padding: 0;
+    }
+    .apt-date-card::before, .apt-date-card::after { display: none; }
+    .apt-date-card-left { align-items: baseline; gap: 10px; }
+    .apt-date-num {
+        font-size: 3.2rem; font-weight: 400; line-height: .9;
+        color: var(--v2-txt); letter-spacing: .02em;
+    }
+    .apt-date-month {
+        font-family: var(--font-display); font-size: 1.5rem; font-weight: 400;
+        letter-spacing: .06em; text-transform: uppercase; color: var(--v2-mute);
+    }
+    .apt-date-card--today .apt-date-num { color: var(--v2-or); }
+    .apt-date-card--today .apt-date-month { color: var(--v2-or2); }
+    .apt-date-card-right { margin-left: auto; gap: 12px; }
+    .apt-date-dayname { font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: var(--v2-mute); }
+    .apt-date-count {
+        color: var(--v2-or2); background: var(--v2-ordim); border: 0;
+        padding: 3px 11px; font-size: .72rem; letter-spacing: .04em;
+    }
+    .apt-date-cards {
+        gap: 0; padding-left: 0; border-left: 0;
+        border-top: 1px solid var(--v2-line2);
+    }
+
+    /* ----- Randevu satırı ----- */
+    :is(.apt-date-cards, .appointments-list) > .appointment-card:not(.tattoo-request-card) {
+        display: grid;
+        grid-template-columns: 110px minmax(0, 1fr) auto auto;
+        align-items: center;
+        gap: 6px 22px;
+        padding: 16px 12px;
+        background: transparent !important;
+        border: 0 !important;
+        border-bottom: 1px solid var(--v2-line) !important;
+        border-radius: 0 !important;
+        transition: background .2s;
+    }
+    :is(.apt-date-cards, .appointments-list) > .appointment-card:not(.tattoo-request-card)::before { display: none !important; }
+    :is(.apt-date-cards, .appointments-list) > .appointment-card:not(.tattoo-request-card):hover {
+        background: linear-gradient(90deg, var(--v2-ordim), transparent 70%) !important;
+    }
+
+    :is(.apt-date-cards, .appointments-list) .apt-card-top { display: contents; }
+    :is(.apt-date-cards, .appointments-list) .apt-datetime { grid-column: 1; grid-row: 1; }
+    :is(.apt-date-cards, .appointments-list) .appointment-time {
+        font-family: var(--font-display);
+        font-size: 2.1rem; line-height: 1; letter-spacing: .03em;
+        color: var(--v2-or2); background: none; padding: 0; border: 0;
+    }
+    :is(.apt-date-cards, .appointments-list) .appointment-time i { display: none; }
+
+    :is(.apt-date-cards, .appointments-list) .apt-card-body {
+        grid-column: 2; grid-row: 1;
+        margin: 0;
+        flex-direction: row; flex-wrap: wrap; align-items: center;
+        gap: 2px 20px;
+    }
+    :is(.apt-date-cards, .appointments-list) .apt-detail-row { gap: 6px; font-size: .82rem; color: var(--v2-mute); align-items: center; }
+    :is(.apt-date-cards, .appointments-list) .apt-detail-row:first-child { flex-basis: 100%; }
+    :is(.apt-date-cards, .appointments-list) .apt-detail-row:first-child .apt-detail-value { font-size: 1.05rem; font-weight: 600; color: var(--v2-txt); }
+    :is(.apt-date-cards, .appointments-list) .apt-detail-label { display: none; }
+    :is(.apt-date-cards, .appointments-list) .apt-detail-icon { width: auto; font-size: .72rem; color: var(--v2-mute); opacity: .7; }
+    :is(.apt-date-cards, .appointments-list) .apt-detail-value { color: var(--v2-mute); }
+    :is(.apt-date-cards, .appointments-list) .apt-detail-value[style*="c9a227"] {
+        color: var(--v2-txt) !important; font-weight: 600 !important;
+    }
+
+    :is(.apt-date-cards, .appointments-list) .status-badge {
+        grid-column: 3; grid-row: 1;
+        padding: 4px 12px; border-radius: 99px;
+        font-size: .7rem; letter-spacing: .06em; font-weight: 600;
+    }
+    :is(.apt-date-cards, .appointments-list) .status-badge.pending   { background: rgba(242,193,78,.14); color: #f2c14e; }
+    :is(.apt-date-cards, .appointments-list) .status-badge.confirmed { background: rgba(95,211,141,.14); color: #5fd38d; }
+    :is(.apt-date-cards, .appointments-list) .status-badge.completed { background: rgba(255,240,225,.10); color: var(--v2-txt); }
+    :is(.apt-date-cards, .appointments-list) .status-badge.cancelled { background: rgba(255,90,79,.14); color: #ff5a4f; }
+    :is(.apt-date-cards, .appointments-list) .status-badge.no_show   { background: rgba(143,133,122,.16); color: var(--v2-mute); }
+
+    :is(.apt-date-cards, .appointments-list) .apt-card-footer {
+        grid-column: 4; grid-row: 1;
+        display: flex; align-items: center; gap: 10px;
+        border: 0; padding: 0; margin: 0;
+    }
+    :is(.apt-date-cards, .appointments-list) .apt-status-grid { width: auto; }
+    :is(.apt-date-cards, .appointments-list) .apt-status-grid-label { display: none; }
+    :is(.apt-date-cards, .appointments-list) .apt-status-grid-btns { flex-wrap: nowrap; gap: 6px; }
+    :is(.apt-date-cards, .appointments-list) .apt-status-btn {
+        flex: none; min-width: 0;
+        padding: 7px 13px; font-size: .75rem; font-weight: 500; letter-spacing: .02em;
+        border-radius: 99px;
+        background: transparent; border: 1px solid var(--v2-line2); color: var(--v2-mute);
+        font-family: var(--font-ui);
+    }
+    :is(.apt-date-cards, .appointments-list) .apt-status-btn:hover:not(:disabled) { border-color: var(--v2-or); color: var(--v2-txt); background: var(--v2-ordim); }
+    :is(.apt-date-cards, .appointments-list) .apt-status-btn.is-current {
+        background: var(--v2-txt); border-color: var(--v2-txt); color: #0a0908; opacity: 1; font-weight: 600;
+    }
+    /* WhatsApp: yalnızca ikon (yuvarlak) */
+    :is(.apt-date-cards, .appointments-list) .apt-card-footer .whatsapp-btn {
+        width: 36px; height: 36px; margin: 0; padding: 0; flex: none;
+        display: flex; align-items: center; justify-content: center;
+        border-radius: 50%; font-size: 0; gap: 0;
+        background: rgba(37,211,102,.12); border: 1px solid rgba(37,211,102,.35); color: #25d366;
+    }
+    :is(.apt-date-cards, .appointments-list) .apt-card-footer .whatsapp-btn i { font-size: 1rem; margin: 0; }
+
+    /* Boş durum + tablo görünümü */
+    .empty-message { background: transparent; border: 1px dashed var(--v2-line2); border-radius: 16px; }
+    .apt-table-wrap {
+        background: var(--v2-panel); backdrop-filter: none; -webkit-backdrop-filter: none;
+        border: 1px solid var(--v2-line); border-radius: 16px;
+    }
+}
+
+/* Orta genişlik: eylemler ikinci satıra iner */
+@media (min-width: 769px) and (max-width: 1360px) {
+    :is(.apt-date-cards, .appointments-list) > .appointment-card:not(.tattoo-request-card) { grid-template-columns: 96px minmax(0, 1fr) auto; }
+    :is(.apt-date-cards, .appointments-list) .apt-card-footer { grid-column: 2 / -1; grid-row: 2; padding-top: 6px; }
+}
+
+/* =============================================
+   TÜM SAYFALAR — ortak bileşenler (B dili)
+   ============================================= */
+
+/* ----- Genel butonlar / form elemanları (her genişlikte) ----- */
+.add-btn, .save-btn, .btn-primary, .action-btn.review-btn {
+    border-radius: 99px !important;
+    padding: 10px 20px;
+    font-family: var(--font-ui);
+    font-weight: 600;
+    letter-spacing: .02em;
+}
+.action-btn {
+    border-radius: 99px;
+    font-family: var(--font-ui);
+    font-weight: 500;
+}
+.icon-btn { border-radius: 50%; }
+.form-group label { color: var(--v2-mute); font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; font-weight: 500; }
+.form-group input, .form-group select, .form-group textarea,
+.ref-search-input, .report-filters select, .staff-order-input {
+    background: var(--v2-panel) !important;
+    border: 1px solid var(--v2-line) !important;
+    border-radius: 12px !important;
+    color: var(--v2-txt);
+    font-family: var(--font-ui);
+}
+.ref-search-input { border-radius: 99px !important; padding: 9px 16px; }
+.switch input:checked + .slider { background-color: var(--v2-or) !important; }
+
+/* Modaller */
+.modal-overlay { background: rgba(5, 4, 4, .78) !important; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.modal-overlay .modal-content,
+.modal-overlay > div[class*="modal"] {
+    background: var(--v2-bg2) !important;
+    border: 1px solid var(--v2-line2) !important;
+    border-radius: 20px !important;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, .7);
+}
+.modal-header { border-bottom: 1px solid var(--v2-line) !important; }
+.modal-header h2, .modal-header h3 {
+    font-family: var(--font-display); font-weight: 400; letter-spacing: .05em;
+    font-size: 1.7rem; text-transform: uppercase;
+}
+.modal-header h2 i, .modal-header h3 i { display: none; }
+
+/* Giriş ekranı */
+.login-box {
+    background: var(--v2-panel) !important;
+    backdrop-filter: none !important;
+    border: 1px solid var(--v2-line2) !important;
+    border-radius: 22px !important;
+}
+.login-box h1 {
+    font-family: var(--font-display); font-weight: 400;
+    font-size: 2.6rem; letter-spacing: .05em; text-transform: uppercase; text-align: center;
+}
+.login-btn { border-radius: 99px !important; padding: 13px !important; }
+
+/* Toast */
+.toast { border-radius: 14px !important; font-family: var(--font-ui); }
+
+@media (min-width: 769px) {
+
+    /* ----- Alt başlıklar (h2): editoryal çizgi ----- */
+    .section-header h2,
+    .report-section h2,
+    .schedule-block h3, .settings-block h3 {
+        font-family: var(--font-display);
+        font-weight: 400;
+        font-size: 1.7rem;
+        letter-spacing: .06em;
+        text-transform: uppercase;
+        color: var(--v2-txt);
+    }
+    .section-header h2 i, .report-section h2 i,
+    .schedule-block h3 i, .settings-block h3 i,
+    .visual-card-header h3 i { display: none; }
+    #section-dashboard > .section-header:nth-of-type(2) { border-bottom: 1px solid var(--v2-line2); padding-bottom: 8px; margin-bottom: 4px; }
+
+    .report-section, .schedule-block, .settings-block, .visual-settings-card {
+        background: transparent !important;
+        border: 0 !important;
+        border-top: 1px solid var(--v2-line2) !important;
+        border-radius: 0 !important;
+        padding: 22px 0 8px !important;
+        margin-bottom: 18px;
+        box-shadow: none !important;
+    }
+    .schedule-header, .report-section .section-header { margin-bottom: 14px; }
+
+    /* ----- Talepler / Teklifler kartı ----- */
+    .appointments-list > .tattoo-request-card {
+        background: var(--v2-panel) !important;
+        border: 1px solid var(--v2-line) !important;
+        border-radius: 18px !important;
+        padding: 20px 22px !important;
+        margin-bottom: 14px;
+    }
+    .appointments-list > .tattoo-request-card:hover { border-color: var(--v2-or) !important; background: var(--v2-panel) !important; }
+    .tattoo-request-card .tr-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 14px; }
+    .tattoo-request-card .tr-title { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; }
+    .tattoo-request-card .tr-ref-code {
+        font-family: var(--font-display); font-size: 2.2rem; letter-spacing: .05em; line-height: 1;
+        color: var(--v2-or2); background: none; border: 0; padding: 0;
+    }
+    .tattoo-request-card .tr-created, .tattoo-request-card .tr-customer { font-size: .85rem; color: var(--v2-mute); }
+    .tattoo-request-card .tr-customer { color: var(--v2-txt); font-weight: 600; font-size: .95rem; }
+    .tattoo-request-card .tr-created i, .tattoo-request-card .tr-customer i { opacity: .6; margin-right: 4px; }
+    .tattoo-request-card .tr-body { display: grid; grid-template-columns: minmax(0, 1fr) 170px; gap: 24px; align-items: start; }
+    .tattoo-request-card .tr-row-label { font-size: .68rem; letter-spacing: .1em; text-transform: uppercase; color: var(--v2-mute); margin-bottom: 4px; }
+    .tattoo-request-card .tr-row-value { font-weight: 600; margin-bottom: 12px; }
+    .tattoo-request-card .tr-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .tattoo-request-card .tr-badge {
+        background: rgba(255, 240, 225, .06); border: 1px solid var(--v2-line);
+        color: var(--v2-txt); border-radius: 99px; padding: 4px 12px; font-size: .78rem;
+    }
+    .tattoo-request-card .tr-badge i { opacity: .6; margin-right: 4px; }
+    .tattoo-request-card .tr-badge-loyalty { background: var(--v2-ordim); border-color: rgba(255,106,26,.4); color: var(--v2-or2); }
+    .tattoo-request-card .tr-desc-text { color: var(--v2-mute); line-height: 1.5; font-size: .9rem; }
+    .tattoo-request-card .tr-image-thumb { width: 100%; height: 150px; object-fit: cover; border-radius: 12px; border: 1px solid var(--v2-line); display: block; }
+    .tattoo-request-card .tr-image-empty {
+        height: 150px; display: grid; place-items: center; border-radius: 12px;
+        border: 1px dashed var(--v2-line2); color: var(--v2-mute); font-size: .78rem; letter-spacing: .1em; text-transform: uppercase;
+    }
+    .tattoo-request-card .tattoo-request-actions,
+    .tattoo-request-card .appointment-actions {
+        display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+        margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--v2-line);
+    }
+    .tattoo-request-card .action-btn.review-btn { background: var(--v2-or) !important; color: #0a0908 !important; border: 0; }
+    .tattoo-request-card .whatsapp-btn {
+        background: rgba(37,211,102,.12); border: 1px solid rgba(37,211,102,.35); color: #25d366;
+    }
+
+    /* ----- Personel ----- */
+    .staff-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; }
+    .staff-card {
+        position: relative; background: var(--v2-panel) !important; border: 1px solid var(--v2-line) !important;
+        border-radius: 18px !important; padding: 24px 20px !important; text-align: center;
+    }
+    .staff-card:hover { border-color: var(--v2-or) !important; transform: none; }
+    .staff-order-badge {
+        position: absolute; top: 14px; left: 14px; background: none; color: var(--v2-mute);
+        font-family: var(--font-display); font-size: 1.2rem; letter-spacing: .05em; padding: 0; border: 0;
+    }
+    .staff-avatar { width: 84px; height: 84px; margin: 0 auto 12px; border-radius: 50%; overflow: hidden;
+        background: linear-gradient(135deg, var(--v2-or), #7a2d00); display: grid; place-items: center; color: #0a0908; font-size: 2rem; }
+    .staff-avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .staff-name { font-family: var(--font-display); font-size: 1.9rem; letter-spacing: .05em; text-transform: uppercase; line-height: 1.1; }
+    .staff-role { display: inline-block; margin: 6px 0 10px; padding: 3px 12px; border-radius: 99px; font-size: .7rem; letter-spacing: .08em;
+        text-transform: uppercase; background: rgba(255,240,225,.08); color: var(--v2-mute); }
+    .staff-role.super_admin { background: var(--v2-ordim); color: var(--v2-or2); }
+    .staff-phone { color: var(--v2-mute); font-size: .88rem; margin-bottom: 12px; }
+    .staff-order-input-group { display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 14px; color: var(--v2-mute); font-size: .8rem; }
+    .staff-order-input { width: 64px; padding: 6px 8px; text-align: center; }
+    .staff-icon-actions { display: flex; justify-content: center; gap: 8px; }
+
+    /* ----- Saatlerim ----- */
+    .working-hours-container { display: flex; flex-direction: column; }
+    .working-hour-row {
+        display: grid; grid-template-columns: 160px 80px 1fr; align-items: center; gap: 16px;
+        padding: 12px 8px; border-bottom: 1px solid var(--v2-line);
+        background: transparent !important; border-radius: 0 !important;
+    }
+    .wh-day { font-family: var(--font-display); font-size: 1.6rem; letter-spacing: .05em; text-transform: uppercase; }
+    .wh-times { display: flex; align-items: center; gap: 10px; }
+    .wh-times.disabled { opacity: .35; }
+    .wh-times input[type="time"] { background: var(--v2-panel); border: 1px solid var(--v2-line); border-radius: 12px; color: var(--v2-txt); padding: 8px 12px; font-family: var(--font-ui); }
+    .time-off-container .appointment-card {
+        background: transparent !important; border: 0 !important; border-bottom: 1px solid var(--v2-line) !important;
+        border-radius: 0 !important; padding: 14px 8px !important;
+    }
+    .time-off-container .appointment-card::before { display: none !important; }
+    .time-off-container .appointment-header { display: flex; align-items: center; justify-content: space-between; }
+    .time-off-container .appointment-time, .time-off-container .appointment-date {
+        font-family: var(--font-display); font-size: 1.5rem; letter-spacing: .04em; color: var(--v2-txt);
+    }
+
+    /* ----- Gelir raporu ----- */
+    .report-filters { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 26px; padding-bottom: 22px; border-bottom: 1px solid var(--v2-line); }
+    .report-filters .filter-group select { border-radius: 99px !important; padding: 9px 16px; }
+    .income-stats-grid {
+        display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0; margin-bottom: 30px;
+        border-top: 1px solid var(--v2-line); border-bottom: 1px solid var(--v2-line);
+    }
+    .income-stats-grid .stat-card {
+        background: transparent !important; border: 0 !important; border-radius: 0 !important;
+        border-right: 1px solid var(--v2-line) !important; padding: 22px 26px; gap: 0;
+    }
+    .income-stats-grid .stat-card:last-child { border-right: 0 !important; }
+    .income-stats-grid .stat-icon { display: none; }
+    .income-stats-grid .stat-info { flex-direction: column-reverse; }
+    .income-stats-grid .stat-value { font-size: 3rem; line-height: 1.05; font-weight: 400; letter-spacing: .02em; color: var(--v2-txt); }
+    .income-stats-grid .stat-card.income-card:first-child .stat-value { color: var(--v2-or2); }
+    .income-stats-grid .stat-label { margin: 0 0 2px; font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; color: var(--v2-mute); }
+
+    .adj-row, .trend-row, .service-row, .review-card {
+        display: flex; align-items: center; justify-content: space-between; gap: 16px;
+        padding: 14px 8px; background: transparent !important; border: 0 !important;
+        border-bottom: 1px solid var(--v2-line) !important; border-radius: 0 !important;
+    }
+    .adj-row:hover, .trend-row:hover, .service-row:hover { background: linear-gradient(90deg, var(--v2-ordim), transparent 70%) !important; }
+    .adj-desc { font-weight: 600; }
+    .adj-meta, .trend-date { color: var(--v2-mute); font-size: .82rem; }
+    .adj-right { display: flex; align-items: center; gap: 12px; }
+    .adj-amount { font-family: var(--font-display); font-size: 1.6rem; letter-spacing: .03em; }
+    .trend-details { display: flex; gap: 22px; color: var(--v2-txt); font-size: .88rem; }
+    .trend-details i { color: var(--v2-mute); margin-right: 6px; }
+    .adjustments-summary { background: var(--v2-panel) !important; border: 1px solid var(--v2-line); border-radius: 14px !important; }
+
+    /* ----- Ayar sayfaları ----- */
+    .wapio-settings-form, .visual-settings-container { max-width: 760px; }
+    .settings-block .form-group { margin-bottom: 16px; }
+    .visual-settings-container { display: flex; flex-direction: column; gap: 4px; }
+    .visual-card-header h3 { font-size: 1.5rem; }
+}
+
+/* ----- düzeltmeler (ekran görüntüsü kontrolü sonrası) ----- */
+@media (min-width: 769px) {
+    .tattoo-request-card .tr-row { display: block; }
+    .tattoo-request-card .tr-row-value { margin-bottom: 14px; }
+    .tattoo-request-card .tr-desc { background: none !important; border: 0 !important; padding: 0 !important; }
+    .tattoo-request-card .tr-image-btn { background: none !important; border: 0 !important; padding: 0 !important; width: 100%; }
+    .tattoo-request-card .tr-image-cta { background: none; padding: 6px 0 0; font-size: .75rem; }
+    .tattoo-request-card .tr-left { min-width: 0; }
+    .tattoo-request-card .tattoo-request-actions,
+    .tattoo-request-card .appointment-actions {
+        flex-direction: row !important; justify-content: flex-start !important; align-items: center !important;
+    }
+    .tattoo-request-card .tattoo-request-actions .action-btn,
+    .tattoo-request-card .appointment-actions .action-btn {
+        width: auto !important; flex: none !important; padding: 10px 20px;
+    }
+
+    .wh-times { justify-self: start; }
+    .schedule-block .save-btn { width: auto !important; }
+    .report-filters { background: transparent !important; border: 0 !important; border-bottom: 1px solid var(--v2-line) !important; border-radius: 0 !important; padding-inline: 0 !important; }
+    .income-stats-grid .stat-card { align-items: flex-start; }
+}
+
+@media (min-width: 769px) {
+    .tattoo-request-card .tattoo-request-actions,
+    .tattoo-request-card .appointment-actions { align-self: stretch !important; width: 100% !important; max-width: none !important; }
+
+    /* Ayar sayfaları: tam genişlik, iki sütun */
+    .wapio-settings-form { max-width: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 0 20px; align-items: start; }
+    .wapio-settings-form .save-btn { grid-column: 1 / -1; width: auto; justify-self: start; }
+    .visual-settings-container { max-width: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(440px, 1fr)); gap: 0 28px; }
+    .visual-settings-card { margin-bottom: 8px; }
+}
