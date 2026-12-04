@@ -99,7 +99,7 @@ table th {
         flex-direction: row;
         align-items: center;
         gap: 22px;
-        padding: 0 28px;
+        padding: 0 20px;
         background: rgba(17, 15, 13, .86);
         backdrop-filter: blur(14px);
         -webkit-backdrop-filter: blur(14px);
@@ -277,9 +277,10 @@ table th {
     .main-content {
         min-width: 0;
         margin-left: 0;
-        padding: calc(var(--v2-bar-h) + 34px) 40px 60px;
-        max-width: 1500px;
-        margin-inline: auto;
+        padding: calc(var(--v2-bar-h) + 28px) 20px 50px;
+        width: 100%;
+        max-width: none;
+        margin-inline: 0;
     }
 
     /* Başlık: editoryal, iri */
@@ -339,7 +340,8 @@ table th {
 
 /* Dashboard'daki çift buton: artık üst barda sabit */
 @media (min-width: 769px) {
-    #open-manual-appointment-btn-dash { display: none; }
+    #open-manual-appointment-btn-dash,
+    .section-header .manual-appt-btn { display: none; }
 }
 
 /* Genişlik azaldıkça menü kademeli sadeleşir; hiçbir genişlikte taşmaz */
@@ -352,7 +354,6 @@ table th {
 @media (min-width: 769px) and (max-width: 1500px) {
     .user-details { display: none; }
     .sidebar { gap: 16px; padding: 0 20px; }
-    .main-content { padding-inline: 28px; }
 }
 @media (min-width: 769px) and (max-width: 1320px) {
     .sidebar-header h2 { display: none; }
