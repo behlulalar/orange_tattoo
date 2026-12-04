@@ -399,3 +399,157 @@ table th {
 
 /* Tema butonu kaldırıldı; boş kalan üst şerit gizli */
 .main-header { display: none !important; }
+
+/* =============================================
+   RANDEVULAR SAYFASI — B dili (satır listesi)
+   Yalnızca masaüstü; mobil kart görünümü aynen kalır.
+   ============================================= */
+@media (min-width: 769px) {
+
+    /* ----- Filtre çubuğu ----- */
+    .filters { gap: 10px; margin-bottom: 30px; padding-bottom: 22px; border-bottom: 1px solid var(--v2-line); }
+    .filter-group label { color: var(--v2-mute); font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; }
+    .filter-group label i { display: none; }
+    .filter-group select,
+    .filter-group input {
+        background: var(--v2-panel);
+        border: 1px solid var(--v2-line);
+        border-radius: 99px;
+        padding: 9px 16px;
+        color: var(--v2-txt);
+        font-family: var(--font-ui);
+    }
+    .filter-group input[type="date"] { border-radius: 12px; }
+    .filter-group select:focus, .filter-group input:focus { border-color: var(--v2-or); }
+    .filters .filter-btn { padding: 9px 20px; font-weight: 600; }
+    .filters .filter-btn.secondary { border-color: var(--v2-line2); color: var(--v2-txt); background: transparent; }
+    .filters .filter-btn.secondary:hover { background: var(--v2-panel); }
+    .view-toggle { margin-left: auto; background: var(--v2-panel); border: 1px solid var(--v2-line); border-radius: 99px; padding: 3px; }
+    .view-btn { border-radius: 99px; padding: 7px 14px; font-size: .9rem; }
+    .view-btn.active { background: var(--v2-txt) !important; color: #0a0908 !important; }
+
+    /* ----- Gün başlığı ----- */
+    .apt-date-group { margin-bottom: 34px; }
+    .apt-date-card {
+        margin-bottom: 4px; gap: 18px; align-items: baseline;
+        background: transparent !important; border: 0 !important; border-radius: 0 !important;
+        padding: 0;
+    }
+    .apt-date-card::before, .apt-date-card::after { display: none; }
+    .apt-date-card-left { align-items: baseline; gap: 10px; }
+    .apt-date-num {
+        font-size: 3.2rem; font-weight: 400; line-height: .9;
+        color: var(--v2-txt); letter-spacing: .02em;
+    }
+    .apt-date-month {
+        font-family: var(--font-display); font-size: 1.5rem; font-weight: 400;
+        letter-spacing: .06em; text-transform: uppercase; color: var(--v2-mute);
+    }
+    .apt-date-card--today .apt-date-num { color: var(--v2-or); }
+    .apt-date-card--today .apt-date-month { color: var(--v2-or2); }
+    .apt-date-card-right { margin-left: auto; gap: 12px; }
+    .apt-date-dayname { font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: var(--v2-mute); }
+    .apt-date-count {
+        color: var(--v2-or2); background: var(--v2-ordim); border: 0;
+        padding: 3px 11px; font-size: .72rem; letter-spacing: .04em;
+    }
+    .apt-date-cards {
+        gap: 0; padding-left: 0; border-left: 0;
+        border-top: 1px solid var(--v2-line2);
+    }
+
+    /* ----- Randevu satırı ----- */
+    .apt-date-cards .appointment-card {
+        display: grid;
+        grid-template-columns: 110px minmax(0, 1fr) auto auto;
+        align-items: center;
+        gap: 6px 22px;
+        padding: 16px 12px;
+        background: transparent !important;
+        border: 0 !important;
+        border-bottom: 1px solid var(--v2-line) !important;
+        border-radius: 0 !important;
+        transition: background .2s;
+    }
+    .apt-date-cards .appointment-card::before { display: none !important; }
+    .apt-date-cards .appointment-card:hover {
+        background: linear-gradient(90deg, var(--v2-ordim), transparent 70%) !important;
+    }
+
+    .apt-date-cards .apt-card-top { display: contents; }
+    .apt-date-cards .apt-datetime { grid-column: 1; grid-row: 1; }
+    .apt-date-cards .appointment-time {
+        font-family: var(--font-display);
+        font-size: 2.1rem; line-height: 1; letter-spacing: .03em;
+        color: var(--v2-or2); background: none; padding: 0; border: 0;
+    }
+    .apt-date-cards .appointment-time i { display: none; }
+
+    .apt-date-cards .apt-card-body {
+        grid-column: 2; grid-row: 1;
+        margin: 0;
+        flex-direction: row; flex-wrap: wrap; align-items: center;
+        gap: 2px 20px;
+    }
+    .apt-date-cards .apt-detail-row { gap: 6px; font-size: .82rem; color: var(--v2-mute); align-items: center; }
+    .apt-date-cards .apt-detail-row:first-child { flex-basis: 100%; }
+    .apt-date-cards .apt-detail-row:first-child .apt-detail-value { font-size: 1.05rem; font-weight: 600; color: var(--v2-txt); }
+    .apt-date-cards .apt-detail-label { display: none; }
+    .apt-date-cards .apt-detail-icon { width: auto; font-size: .72rem; color: var(--v2-mute); opacity: .7; }
+    .apt-date-cards .apt-detail-value { color: var(--v2-mute); }
+    .apt-date-cards .apt-detail-value[style*="c9a227"] {
+        color: var(--v2-txt) !important; font-weight: 600 !important;
+    }
+
+    .apt-date-cards .status-badge {
+        grid-column: 3; grid-row: 1;
+        padding: 4px 12px; border-radius: 99px;
+        font-size: .7rem; letter-spacing: .06em; font-weight: 600;
+    }
+    .apt-date-cards .status-badge.pending   { background: rgba(242,193,78,.14); color: #f2c14e; }
+    .apt-date-cards .status-badge.confirmed { background: rgba(95,211,141,.14); color: #5fd38d; }
+    .apt-date-cards .status-badge.completed { background: rgba(255,240,225,.10); color: var(--v2-txt); }
+    .apt-date-cards .status-badge.cancelled { background: rgba(255,90,79,.14); color: #ff5a4f; }
+    .apt-date-cards .status-badge.no_show   { background: rgba(143,133,122,.16); color: var(--v2-mute); }
+
+    .apt-date-cards .apt-card-footer {
+        grid-column: 4; grid-row: 1;
+        display: flex; align-items: center; gap: 10px;
+        border: 0; padding: 0; margin: 0;
+    }
+    .apt-date-cards .apt-status-grid { width: auto; }
+    .apt-date-cards .apt-status-grid-label { display: none; }
+    .apt-date-cards .apt-status-grid-btns { flex-wrap: nowrap; gap: 6px; }
+    .apt-date-cards .apt-status-btn {
+        flex: none; min-width: 0;
+        padding: 7px 13px; font-size: .75rem; font-weight: 500; letter-spacing: .02em;
+        border-radius: 99px;
+        background: transparent; border: 1px solid var(--v2-line2); color: var(--v2-mute);
+        font-family: var(--font-ui);
+    }
+    .apt-date-cards .apt-status-btn:hover:not(:disabled) { border-color: var(--v2-or); color: var(--v2-txt); background: var(--v2-ordim); }
+    .apt-date-cards .apt-status-btn.is-current {
+        background: var(--v2-txt); border-color: var(--v2-txt); color: #0a0908; opacity: 1; font-weight: 600;
+    }
+    /* WhatsApp: yalnızca ikon (yuvarlak) */
+    .apt-date-cards .apt-card-footer .whatsapp-btn {
+        width: 36px; height: 36px; margin: 0; padding: 0; flex: none;
+        display: flex; align-items: center; justify-content: center;
+        border-radius: 50%; font-size: 0; gap: 0;
+        background: rgba(37,211,102,.12); border: 1px solid rgba(37,211,102,.35); color: #25d366;
+    }
+    .apt-date-cards .apt-card-footer .whatsapp-btn i { font-size: 1rem; margin: 0; }
+
+    /* Boş durum + tablo görünümü */
+    .empty-message { background: transparent; border: 1px dashed var(--v2-line2); border-radius: 16px; }
+    .apt-table-wrap {
+        background: var(--v2-panel); backdrop-filter: none; -webkit-backdrop-filter: none;
+        border: 1px solid var(--v2-line); border-radius: 16px;
+    }
+}
+
+/* Orta genişlik: eylemler ikinci satıra iner */
+@media (min-width: 769px) and (max-width: 1360px) {
+    .apt-date-cards .appointment-card { grid-template-columns: 96px minmax(0, 1fr) auto; }
+    .apt-date-cards .apt-card-footer { grid-column: 2 / -1; grid-row: 2; padding-top: 6px; }
+}
