@@ -11,6 +11,8 @@
     <link rel="stylesheet" href="mobile-safe.css?v=20260603140000" />
     <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="site-theme.css?v=1" />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="admin-v2.css?v=20261204a" />
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
     <!-- Font Awesome Icons -->
@@ -69,19 +71,34 @@
                     <span class="nav-icon"><i class="fas fa-calendar-alt"></i></span>
                     <span>Randevular</span>
                 </a>
-                <a href="#" class="nav-item" id="nav-manual-appointment" data-page="manual-appointment">
-                    <span class="nav-icon"><i class="fas fa-user-plus"></i></span>
-                    <span>Manuel Randevu</span>
-                </a>
                 <a href="#" class="nav-item" data-page="tattoo-requests">
                     <span class="nav-icon"><i class="fas fa-pen-nib"></i></span>
-                    <span>Dövme Talepleri</span>
+                    <span>Talepler</span>
                     <span id="new-requests-badge" class="badge" style="display:none;">0</span>
                 </a>
                 <a href="#" class="nav-item" data-page="offered">
                     <span class="nav-icon"><i class="fas fa-paper-plane"></i></span>
-                    <span>Gönderilen Teklifler</span>
+                    <span>Teklifler</span>
                     <span id="pending-badge" class="badge">0</span>
+                </a>
+                <a href="#" class="nav-item" data-page="schedule">
+                    <span class="nav-icon"><i class="fas fa-clock"></i></span>
+                    <span>Saatlerim</span>
+                </a>
+                <a href="#" class="nav-item" data-page="reports">
+                    <span class="nav-icon"><i class="fas fa-coins"></i></span>
+                    <span>Gelir</span>
+                </a>
+                <a href="#" class="nav-item" data-page="staff">
+                    <span class="nav-icon"><i class="fas fa-users"></i></span>
+                    <span>Personel</span>
+                </a>
+                <div class="nav-more" id="nav-more">
+                    <button type="button" class="nav-more-btn" id="nav-more-btn" aria-haspopup="true" aria-expanded="false"><i class="fas fa-ellipsis"></i> <span>Diğer</span></button>
+                    <div class="nav-more-menu">
+                <a href="#" class="nav-item" id="nav-manual-appointment" data-page="manual-appointment">
+                    <span class="nav-icon"><i class="fas fa-user-plus"></i></span>
+                    <span>Manuel Randevu</span>
                 </a>
                 <a href="#" class="nav-item super-admin-only" data-page="all-appointments" style="display: none;">
                     <span class="nav-icon"><i class="fas fa-calendar-check"></i></span>
@@ -90,18 +107,6 @@
                 <a href="#" class="nav-item super-admin-only" data-page="past-appointments" style="display: none;">
                     <span class="nav-icon"><i class="fas fa-history"></i></span>
                     <span>Geçmiş Randevular</span>
-                </a>
-                <a href="#" class="nav-item" data-page="schedule">
-                    <span class="nav-icon"><i class="fas fa-clock"></i></span>
-                    <span>Saatlerim</span>
-                </a>
-                <a href="#" class="nav-item" data-page="reports">
-                    <span class="nav-icon"><i class="fas fa-coins"></i></span>
-                    <span>Gelir Raporu</span>
-                </a>
-                <a href="#" class="nav-item" data-page="staff">
-                    <span class="nav-icon"><i class="fas fa-users"></i></span>
-                    <span>Personel</span>
                 </a>
                 <a href="#" class="nav-item super-admin-only" data-page="payment-methods" style="display: none;">
                     <span class="nav-icon"><i class="fas fa-credit-card"></i></span>
@@ -119,6 +124,8 @@
                     <span class="nav-icon"><i class="fas fa-image"></i></span>
                     <span>Görsel Ayarları</span>
                 </a>
+                    </div>
+                </div>
             </nav>
             <div class="sidebar-footer">
                 <div class="user-info" id="profile-btn" style="cursor: pointer;" title="Profili Düzenle">
@@ -133,7 +140,7 @@
                     <button id="theme-toggle" class="theme-toggle-btn" title="Tema Değiştir">
                         <i class="fas fa-moon" style="margin-left: 7px;"></i>
                     </button>
-                    <button id="logout-btn" class="logout-btn"><i class="fas fa-sign-out-alt"></i> Çıkış</button>
+                    <button id="logout-btn" class="logout-btn" title="Çıkış"><i class="fas fa-sign-out-alt"></i> Çıkış</button>
                 </div>
             </div>
         </aside>
