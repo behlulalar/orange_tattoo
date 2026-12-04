@@ -2574,3 +2574,17 @@ $('sidebar-overlay')?.addEventListener('click', (e) => {
   new MutationObserver(syncActive).observe(wrap, { subtree: true, attributes: true, attributeFilter: ['class'] });
   syncActive();
 })();
+
+// Mobil üst menü: aktif sekmeyi yatay kaydırmada görünür tut
+(function keepActiveNavVisible() {
+  const nav = document.querySelector('.sidebar-nav');
+  if (!nav) return;
+  const reveal = () => {
+    if (window.innerWidth > 768) return;
+    const a = nav.querySelector('.nav-item.active');
+    if (!a) return;
+    const target = a.offsetLeft - (nav.clientWidth - a.offsetWidth) / 2;
+    nav.scrollTo({ left: Math.max(0, target), behavior: 'smooth' });
+  };
+  new MutationObserver(reveal).observe(nav, { subtree: true, attributes: true, attributeFilter: ['class'] });
+})();
