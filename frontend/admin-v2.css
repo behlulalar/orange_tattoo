@@ -459,7 +459,7 @@ table th {
     }
 
     /* ----- Randevu satırı ----- */
-    .apt-date-cards .appointment-card {
+    :is(.apt-date-cards, .appointments-list) > .appointment-card:not(.tattoo-request-card) {
         display: grid;
         grid-template-columns: 110px minmax(0, 1fr) auto auto;
         align-items: center;
@@ -471,74 +471,74 @@ table th {
         border-radius: 0 !important;
         transition: background .2s;
     }
-    .apt-date-cards .appointment-card::before { display: none !important; }
-    .apt-date-cards .appointment-card:hover {
+    :is(.apt-date-cards, .appointments-list) > .appointment-card:not(.tattoo-request-card)::before { display: none !important; }
+    :is(.apt-date-cards, .appointments-list) > .appointment-card:not(.tattoo-request-card):hover {
         background: linear-gradient(90deg, var(--v2-ordim), transparent 70%) !important;
     }
 
-    .apt-date-cards .apt-card-top { display: contents; }
-    .apt-date-cards .apt-datetime { grid-column: 1; grid-row: 1; }
-    .apt-date-cards .appointment-time {
+    :is(.apt-date-cards, .appointments-list) .apt-card-top { display: contents; }
+    :is(.apt-date-cards, .appointments-list) .apt-datetime { grid-column: 1; grid-row: 1; }
+    :is(.apt-date-cards, .appointments-list) .appointment-time {
         font-family: var(--font-display);
         font-size: 2.1rem; line-height: 1; letter-spacing: .03em;
         color: var(--v2-or2); background: none; padding: 0; border: 0;
     }
-    .apt-date-cards .appointment-time i { display: none; }
+    :is(.apt-date-cards, .appointments-list) .appointment-time i { display: none; }
 
-    .apt-date-cards .apt-card-body {
+    :is(.apt-date-cards, .appointments-list) .apt-card-body {
         grid-column: 2; grid-row: 1;
         margin: 0;
         flex-direction: row; flex-wrap: wrap; align-items: center;
         gap: 2px 20px;
     }
-    .apt-date-cards .apt-detail-row { gap: 6px; font-size: .82rem; color: var(--v2-mute); align-items: center; }
-    .apt-date-cards .apt-detail-row:first-child { flex-basis: 100%; }
-    .apt-date-cards .apt-detail-row:first-child .apt-detail-value { font-size: 1.05rem; font-weight: 600; color: var(--v2-txt); }
-    .apt-date-cards .apt-detail-label { display: none; }
-    .apt-date-cards .apt-detail-icon { width: auto; font-size: .72rem; color: var(--v2-mute); opacity: .7; }
-    .apt-date-cards .apt-detail-value { color: var(--v2-mute); }
-    .apt-date-cards .apt-detail-value[style*="c9a227"] {
+    :is(.apt-date-cards, .appointments-list) .apt-detail-row { gap: 6px; font-size: .82rem; color: var(--v2-mute); align-items: center; }
+    :is(.apt-date-cards, .appointments-list) .apt-detail-row:first-child { flex-basis: 100%; }
+    :is(.apt-date-cards, .appointments-list) .apt-detail-row:first-child .apt-detail-value { font-size: 1.05rem; font-weight: 600; color: var(--v2-txt); }
+    :is(.apt-date-cards, .appointments-list) .apt-detail-label { display: none; }
+    :is(.apt-date-cards, .appointments-list) .apt-detail-icon { width: auto; font-size: .72rem; color: var(--v2-mute); opacity: .7; }
+    :is(.apt-date-cards, .appointments-list) .apt-detail-value { color: var(--v2-mute); }
+    :is(.apt-date-cards, .appointments-list) .apt-detail-value[style*="c9a227"] {
         color: var(--v2-txt) !important; font-weight: 600 !important;
     }
 
-    .apt-date-cards .status-badge {
+    :is(.apt-date-cards, .appointments-list) .status-badge {
         grid-column: 3; grid-row: 1;
         padding: 4px 12px; border-radius: 99px;
         font-size: .7rem; letter-spacing: .06em; font-weight: 600;
     }
-    .apt-date-cards .status-badge.pending   { background: rgba(242,193,78,.14); color: #f2c14e; }
-    .apt-date-cards .status-badge.confirmed { background: rgba(95,211,141,.14); color: #5fd38d; }
-    .apt-date-cards .status-badge.completed { background: rgba(255,240,225,.10); color: var(--v2-txt); }
-    .apt-date-cards .status-badge.cancelled { background: rgba(255,90,79,.14); color: #ff5a4f; }
-    .apt-date-cards .status-badge.no_show   { background: rgba(143,133,122,.16); color: var(--v2-mute); }
+    :is(.apt-date-cards, .appointments-list) .status-badge.pending   { background: rgba(242,193,78,.14); color: #f2c14e; }
+    :is(.apt-date-cards, .appointments-list) .status-badge.confirmed { background: rgba(95,211,141,.14); color: #5fd38d; }
+    :is(.apt-date-cards, .appointments-list) .status-badge.completed { background: rgba(255,240,225,.10); color: var(--v2-txt); }
+    :is(.apt-date-cards, .appointments-list) .status-badge.cancelled { background: rgba(255,90,79,.14); color: #ff5a4f; }
+    :is(.apt-date-cards, .appointments-list) .status-badge.no_show   { background: rgba(143,133,122,.16); color: var(--v2-mute); }
 
-    .apt-date-cards .apt-card-footer {
+    :is(.apt-date-cards, .appointments-list) .apt-card-footer {
         grid-column: 4; grid-row: 1;
         display: flex; align-items: center; gap: 10px;
         border: 0; padding: 0; margin: 0;
     }
-    .apt-date-cards .apt-status-grid { width: auto; }
-    .apt-date-cards .apt-status-grid-label { display: none; }
-    .apt-date-cards .apt-status-grid-btns { flex-wrap: nowrap; gap: 6px; }
-    .apt-date-cards .apt-status-btn {
+    :is(.apt-date-cards, .appointments-list) .apt-status-grid { width: auto; }
+    :is(.apt-date-cards, .appointments-list) .apt-status-grid-label { display: none; }
+    :is(.apt-date-cards, .appointments-list) .apt-status-grid-btns { flex-wrap: nowrap; gap: 6px; }
+    :is(.apt-date-cards, .appointments-list) .apt-status-btn {
         flex: none; min-width: 0;
         padding: 7px 13px; font-size: .75rem; font-weight: 500; letter-spacing: .02em;
         border-radius: 99px;
         background: transparent; border: 1px solid var(--v2-line2); color: var(--v2-mute);
         font-family: var(--font-ui);
     }
-    .apt-date-cards .apt-status-btn:hover:not(:disabled) { border-color: var(--v2-or); color: var(--v2-txt); background: var(--v2-ordim); }
-    .apt-date-cards .apt-status-btn.is-current {
+    :is(.apt-date-cards, .appointments-list) .apt-status-btn:hover:not(:disabled) { border-color: var(--v2-or); color: var(--v2-txt); background: var(--v2-ordim); }
+    :is(.apt-date-cards, .appointments-list) .apt-status-btn.is-current {
         background: var(--v2-txt); border-color: var(--v2-txt); color: #0a0908; opacity: 1; font-weight: 600;
     }
     /* WhatsApp: yalnızca ikon (yuvarlak) */
-    .apt-date-cards .apt-card-footer .whatsapp-btn {
+    :is(.apt-date-cards, .appointments-list) .apt-card-footer .whatsapp-btn {
         width: 36px; height: 36px; margin: 0; padding: 0; flex: none;
         display: flex; align-items: center; justify-content: center;
         border-radius: 50%; font-size: 0; gap: 0;
         background: rgba(37,211,102,.12); border: 1px solid rgba(37,211,102,.35); color: #25d366;
     }
-    .apt-date-cards .apt-card-footer .whatsapp-btn i { font-size: 1rem; margin: 0; }
+    :is(.apt-date-cards, .appointments-list) .apt-card-footer .whatsapp-btn i { font-size: 1rem; margin: 0; }
 
     /* Boş durum + tablo görünümü */
     .empty-message { background: transparent; border: 1px dashed var(--v2-line2); border-radius: 16px; }
@@ -550,6 +550,258 @@ table th {
 
 /* Orta genişlik: eylemler ikinci satıra iner */
 @media (min-width: 769px) and (max-width: 1360px) {
-    .apt-date-cards .appointment-card { grid-template-columns: 96px minmax(0, 1fr) auto; }
-    .apt-date-cards .apt-card-footer { grid-column: 2 / -1; grid-row: 2; padding-top: 6px; }
+    :is(.apt-date-cards, .appointments-list) > .appointment-card:not(.tattoo-request-card) { grid-template-columns: 96px minmax(0, 1fr) auto; }
+    :is(.apt-date-cards, .appointments-list) .apt-card-footer { grid-column: 2 / -1; grid-row: 2; padding-top: 6px; }
+}
+
+/* =============================================
+   TÜM SAYFALAR — ortak bileşenler (B dili)
+   ============================================= */
+
+/* ----- Genel butonlar / form elemanları (her genişlikte) ----- */
+.add-btn, .save-btn, .btn-primary, .action-btn.review-btn {
+    border-radius: 99px !important;
+    padding: 10px 20px;
+    font-family: var(--font-ui);
+    font-weight: 600;
+    letter-spacing: .02em;
+}
+.action-btn {
+    border-radius: 99px;
+    font-family: var(--font-ui);
+    font-weight: 500;
+}
+.icon-btn { border-radius: 50%; }
+.form-group label { color: var(--v2-mute); font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; font-weight: 500; }
+.form-group input, .form-group select, .form-group textarea,
+.ref-search-input, .report-filters select, .staff-order-input {
+    background: var(--v2-panel) !important;
+    border: 1px solid var(--v2-line) !important;
+    border-radius: 12px !important;
+    color: var(--v2-txt);
+    font-family: var(--font-ui);
+}
+.ref-search-input { border-radius: 99px !important; padding: 9px 16px; }
+.switch input:checked + .slider { background-color: var(--v2-or) !important; }
+
+/* Modaller */
+.modal-overlay { background: rgba(5, 4, 4, .78) !important; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.modal-overlay .modal-content,
+.modal-overlay > div[class*="modal"] {
+    background: var(--v2-bg2) !important;
+    border: 1px solid var(--v2-line2) !important;
+    border-radius: 20px !important;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, .7);
+}
+.modal-header { border-bottom: 1px solid var(--v2-line) !important; }
+.modal-header h2, .modal-header h3 {
+    font-family: var(--font-display); font-weight: 400; letter-spacing: .05em;
+    font-size: 1.7rem; text-transform: uppercase;
+}
+.modal-header h2 i, .modal-header h3 i { display: none; }
+
+/* Giriş ekranı */
+.login-box {
+    background: var(--v2-panel) !important;
+    backdrop-filter: none !important;
+    border: 1px solid var(--v2-line2) !important;
+    border-radius: 22px !important;
+}
+.login-box h1 {
+    font-family: var(--font-display); font-weight: 400;
+    font-size: 2.6rem; letter-spacing: .05em; text-transform: uppercase; text-align: center;
+}
+.login-btn { border-radius: 99px !important; padding: 13px !important; }
+
+/* Toast */
+.toast { border-radius: 14px !important; font-family: var(--font-ui); }
+
+@media (min-width: 769px) {
+
+    /* ----- Alt başlıklar (h2): editoryal çizgi ----- */
+    .section-header h2,
+    .report-section h2,
+    .schedule-block h3, .settings-block h3 {
+        font-family: var(--font-display);
+        font-weight: 400;
+        font-size: 1.7rem;
+        letter-spacing: .06em;
+        text-transform: uppercase;
+        color: var(--v2-txt);
+    }
+    .section-header h2 i, .report-section h2 i,
+    .schedule-block h3 i, .settings-block h3 i,
+    .visual-card-header h3 i { display: none; }
+    #section-dashboard > .section-header:nth-of-type(2) { border-bottom: 1px solid var(--v2-line2); padding-bottom: 8px; margin-bottom: 4px; }
+
+    .report-section, .schedule-block, .settings-block, .visual-settings-card {
+        background: transparent !important;
+        border: 0 !important;
+        border-top: 1px solid var(--v2-line2) !important;
+        border-radius: 0 !important;
+        padding: 22px 0 8px !important;
+        margin-bottom: 18px;
+        box-shadow: none !important;
+    }
+    .schedule-header, .report-section .section-header { margin-bottom: 14px; }
+
+    /* ----- Talepler / Teklifler kartı ----- */
+    .appointments-list > .tattoo-request-card {
+        background: var(--v2-panel) !important;
+        border: 1px solid var(--v2-line) !important;
+        border-radius: 18px !important;
+        padding: 20px 22px !important;
+        margin-bottom: 14px;
+    }
+    .appointments-list > .tattoo-request-card:hover { border-color: var(--v2-or) !important; background: var(--v2-panel) !important; }
+    .tattoo-request-card .tr-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 14px; }
+    .tattoo-request-card .tr-title { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; }
+    .tattoo-request-card .tr-ref-code {
+        font-family: var(--font-display); font-size: 2.2rem; letter-spacing: .05em; line-height: 1;
+        color: var(--v2-or2); background: none; border: 0; padding: 0;
+    }
+    .tattoo-request-card .tr-created, .tattoo-request-card .tr-customer { font-size: .85rem; color: var(--v2-mute); }
+    .tattoo-request-card .tr-customer { color: var(--v2-txt); font-weight: 600; font-size: .95rem; }
+    .tattoo-request-card .tr-created i, .tattoo-request-card .tr-customer i { opacity: .6; margin-right: 4px; }
+    .tattoo-request-card .tr-body { display: grid; grid-template-columns: minmax(0, 1fr) 170px; gap: 24px; align-items: start; }
+    .tattoo-request-card .tr-row-label { font-size: .68rem; letter-spacing: .1em; text-transform: uppercase; color: var(--v2-mute); margin-bottom: 4px; }
+    .tattoo-request-card .tr-row-value { font-weight: 600; margin-bottom: 12px; }
+    .tattoo-request-card .tr-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .tattoo-request-card .tr-badge {
+        background: rgba(255, 240, 225, .06); border: 1px solid var(--v2-line);
+        color: var(--v2-txt); border-radius: 99px; padding: 4px 12px; font-size: .78rem;
+    }
+    .tattoo-request-card .tr-badge i { opacity: .6; margin-right: 4px; }
+    .tattoo-request-card .tr-badge-loyalty { background: var(--v2-ordim); border-color: rgba(255,106,26,.4); color: var(--v2-or2); }
+    .tattoo-request-card .tr-desc-text { color: var(--v2-mute); line-height: 1.5; font-size: .9rem; }
+    .tattoo-request-card .tr-image-thumb { width: 100%; height: 150px; object-fit: cover; border-radius: 12px; border: 1px solid var(--v2-line); display: block; }
+    .tattoo-request-card .tr-image-empty {
+        height: 150px; display: grid; place-items: center; border-radius: 12px;
+        border: 1px dashed var(--v2-line2); color: var(--v2-mute); font-size: .78rem; letter-spacing: .1em; text-transform: uppercase;
+    }
+    .tattoo-request-card .tattoo-request-actions,
+    .tattoo-request-card .appointment-actions {
+        display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+        margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--v2-line);
+    }
+    .tattoo-request-card .action-btn.review-btn { background: var(--v2-or) !important; color: #0a0908 !important; border: 0; }
+    .tattoo-request-card .whatsapp-btn {
+        background: rgba(37,211,102,.12); border: 1px solid rgba(37,211,102,.35); color: #25d366;
+    }
+
+    /* ----- Personel ----- */
+    .staff-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; }
+    .staff-card {
+        position: relative; background: var(--v2-panel) !important; border: 1px solid var(--v2-line) !important;
+        border-radius: 18px !important; padding: 24px 20px !important; text-align: center;
+    }
+    .staff-card:hover { border-color: var(--v2-or) !important; transform: none; }
+    .staff-order-badge {
+        position: absolute; top: 14px; left: 14px; background: none; color: var(--v2-mute);
+        font-family: var(--font-display); font-size: 1.2rem; letter-spacing: .05em; padding: 0; border: 0;
+    }
+    .staff-avatar { width: 84px; height: 84px; margin: 0 auto 12px; border-radius: 50%; overflow: hidden;
+        background: linear-gradient(135deg, var(--v2-or), #7a2d00); display: grid; place-items: center; color: #0a0908; font-size: 2rem; }
+    .staff-avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .staff-name { font-family: var(--font-display); font-size: 1.9rem; letter-spacing: .05em; text-transform: uppercase; line-height: 1.1; }
+    .staff-role { display: inline-block; margin: 6px 0 10px; padding: 3px 12px; border-radius: 99px; font-size: .7rem; letter-spacing: .08em;
+        text-transform: uppercase; background: rgba(255,240,225,.08); color: var(--v2-mute); }
+    .staff-role.super_admin { background: var(--v2-ordim); color: var(--v2-or2); }
+    .staff-phone { color: var(--v2-mute); font-size: .88rem; margin-bottom: 12px; }
+    .staff-order-input-group { display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 14px; color: var(--v2-mute); font-size: .8rem; }
+    .staff-order-input { width: 64px; padding: 6px 8px; text-align: center; }
+    .staff-icon-actions { display: flex; justify-content: center; gap: 8px; }
+
+    /* ----- Saatlerim ----- */
+    .working-hours-container { display: flex; flex-direction: column; }
+    .working-hour-row {
+        display: grid; grid-template-columns: 160px 80px 1fr; align-items: center; gap: 16px;
+        padding: 12px 8px; border-bottom: 1px solid var(--v2-line);
+        background: transparent !important; border-radius: 0 !important;
+    }
+    .wh-day { font-family: var(--font-display); font-size: 1.6rem; letter-spacing: .05em; text-transform: uppercase; }
+    .wh-times { display: flex; align-items: center; gap: 10px; }
+    .wh-times.disabled { opacity: .35; }
+    .wh-times input[type="time"] { background: var(--v2-panel); border: 1px solid var(--v2-line); border-radius: 12px; color: var(--v2-txt); padding: 8px 12px; font-family: var(--font-ui); }
+    .time-off-container .appointment-card {
+        background: transparent !important; border: 0 !important; border-bottom: 1px solid var(--v2-line) !important;
+        border-radius: 0 !important; padding: 14px 8px !important;
+    }
+    .time-off-container .appointment-card::before { display: none !important; }
+    .time-off-container .appointment-header { display: flex; align-items: center; justify-content: space-between; }
+    .time-off-container .appointment-time, .time-off-container .appointment-date {
+        font-family: var(--font-display); font-size: 1.5rem; letter-spacing: .04em; color: var(--v2-txt);
+    }
+
+    /* ----- Gelir raporu ----- */
+    .report-filters { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 26px; padding-bottom: 22px; border-bottom: 1px solid var(--v2-line); }
+    .report-filters .filter-group select { border-radius: 99px !important; padding: 9px 16px; }
+    .income-stats-grid {
+        display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0; margin-bottom: 30px;
+        border-top: 1px solid var(--v2-line); border-bottom: 1px solid var(--v2-line);
+    }
+    .income-stats-grid .stat-card {
+        background: transparent !important; border: 0 !important; border-radius: 0 !important;
+        border-right: 1px solid var(--v2-line) !important; padding: 22px 26px; gap: 0;
+    }
+    .income-stats-grid .stat-card:last-child { border-right: 0 !important; }
+    .income-stats-grid .stat-icon { display: none; }
+    .income-stats-grid .stat-info { flex-direction: column-reverse; }
+    .income-stats-grid .stat-value { font-size: 3rem; line-height: 1.05; font-weight: 400; letter-spacing: .02em; color: var(--v2-txt); }
+    .income-stats-grid .stat-card.income-card:first-child .stat-value { color: var(--v2-or2); }
+    .income-stats-grid .stat-label { margin: 0 0 2px; font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; color: var(--v2-mute); }
+
+    .adj-row, .trend-row, .service-row, .review-card {
+        display: flex; align-items: center; justify-content: space-between; gap: 16px;
+        padding: 14px 8px; background: transparent !important; border: 0 !important;
+        border-bottom: 1px solid var(--v2-line) !important; border-radius: 0 !important;
+    }
+    .adj-row:hover, .trend-row:hover, .service-row:hover { background: linear-gradient(90deg, var(--v2-ordim), transparent 70%) !important; }
+    .adj-desc { font-weight: 600; }
+    .adj-meta, .trend-date { color: var(--v2-mute); font-size: .82rem; }
+    .adj-right { display: flex; align-items: center; gap: 12px; }
+    .adj-amount { font-family: var(--font-display); font-size: 1.6rem; letter-spacing: .03em; }
+    .trend-details { display: flex; gap: 22px; color: var(--v2-txt); font-size: .88rem; }
+    .trend-details i { color: var(--v2-mute); margin-right: 6px; }
+    .adjustments-summary { background: var(--v2-panel) !important; border: 1px solid var(--v2-line); border-radius: 14px !important; }
+
+    /* ----- Ayar sayfaları ----- */
+    .wapio-settings-form, .visual-settings-container { max-width: 760px; }
+    .settings-block .form-group { margin-bottom: 16px; }
+    .visual-settings-container { display: flex; flex-direction: column; gap: 4px; }
+    .visual-card-header h3 { font-size: 1.5rem; }
+}
+
+/* ----- düzeltmeler (ekran görüntüsü kontrolü sonrası) ----- */
+@media (min-width: 769px) {
+    .tattoo-request-card .tr-row { display: block; }
+    .tattoo-request-card .tr-row-value { margin-bottom: 14px; }
+    .tattoo-request-card .tr-desc { background: none !important; border: 0 !important; padding: 0 !important; }
+    .tattoo-request-card .tr-image-btn { background: none !important; border: 0 !important; padding: 0 !important; width: 100%; }
+    .tattoo-request-card .tr-image-cta { background: none; padding: 6px 0 0; font-size: .75rem; }
+    .tattoo-request-card .tr-left { min-width: 0; }
+    .tattoo-request-card .tattoo-request-actions,
+    .tattoo-request-card .appointment-actions {
+        flex-direction: row !important; justify-content: flex-start !important; align-items: center !important;
+    }
+    .tattoo-request-card .tattoo-request-actions .action-btn,
+    .tattoo-request-card .appointment-actions .action-btn {
+        width: auto !important; flex: none !important; padding: 10px 20px;
+    }
+
+    .wh-times { justify-self: start; }
+    .schedule-block .save-btn { width: auto !important; }
+    .report-filters { background: transparent !important; border: 0 !important; border-bottom: 1px solid var(--v2-line) !important; border-radius: 0 !important; padding-inline: 0 !important; }
+    .income-stats-grid .stat-card { align-items: flex-start; }
+}
+
+@media (min-width: 769px) {
+    .tattoo-request-card .tattoo-request-actions,
+    .tattoo-request-card .appointment-actions { align-self: stretch !important; width: 100% !important; max-width: none !important; }
+
+    /* Ayar sayfaları: tam genişlik, iki sütun */
+    .wapio-settings-form { max-width: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 0 20px; align-items: start; }
+    .wapio-settings-form .save-btn { grid-column: 1 / -1; width: auto; justify-self: start; }
+    .visual-settings-container { max-width: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(440px, 1fr)); gap: 0 28px; }
+    .visual-settings-card { margin-bottom: 8px; }
 }
