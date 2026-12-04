@@ -327,6 +327,6 @@ table th {
     .main-content { padding-inline: 24px; }
 }
 
-@media (min-width: 769px) and (max-width: 1000px) {
+@media (min-width: 769px) and (max-width: 1200px) {
     .sidebar-header h2 { display: none; }
 }
