@@ -252,13 +252,23 @@ table th {
         flex: none;
         width: 36px; height: 36px;
         padding: 0;
-        display: grid; place-items: center;
+        display: flex; align-items: center; justify-content: center;
+        gap: 0;
         border-radius: 50%;
         border-color: var(--v2-line);
         background: var(--v2-panel);
         font-size: 0;
+        line-height: 1;
     }
-    .sidebar-footer-actions .logout-btn i { font-size: .9rem; margin: 0; }
+    .sidebar-footer-actions .logout-btn i {
+        font-size: .95rem; margin: 0; width: 1em; text-align: center; line-height: 1;
+    }
+    /* Tema ikonu: satır içi margin-left'i sıfırla, ortala */
+    .sidebar-footer-actions .theme-toggle-btn { display: flex; align-items: center; justify-content: center; padding: 0; }
+    .sidebar-footer-actions .theme-toggle-btn i {
+        margin: 0 !important; width: 1em; text-align: center; line-height: 1;
+    }
+    .sidebar-footer-actions .theme-toggle-btn:hover { transform: none; }
     .nav-item .nav-icon { width: 16px; text-align: center; }
 
     /* Manuel Randevu: sağ üstte sabit turuncu buton */
