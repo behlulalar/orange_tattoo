@@ -396,3 +396,6 @@ table th {
     .sidebar { gap: 8px; padding: 0 8px; }
     .nav-item, .nav-more-btn { padding: 7px 6px; }
 }
+
+/* Tema butonu kaldırıldı; boş kalan üst şerit gizli */
+.main-header { display: none !important; }
