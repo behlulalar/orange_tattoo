@@ -129,7 +129,7 @@ table th {
 
     /* ----- Hap menü ----- */
     .sidebar-nav {
-        flex: none;
+        flex: 0 1 auto;
         display: flex;
         align-items: center;
         gap: 4px;
@@ -261,8 +261,21 @@ table th {
     .sidebar-footer-actions .logout-btn i { font-size: .9rem; margin: 0; }
     .nav-item .nav-icon { width: 16px; text-align: center; }
 
+    /* Manuel Randevu: sağ üstte sabit turuncu buton */
+    .sidebar-footer .nav-cta {
+        background: var(--v2-or) !important;
+        color: #0a0908 !important;
+        font-weight: 700;
+        padding: 9px 18px;
+        flex: none;
+    }
+    .sidebar-footer .nav-cta i,
+    .sidebar-footer .nav-cta .nav-icon { color: #0a0908 !important; opacity: 1; }
+    .sidebar-footer .nav-cta:hover { background: var(--v2-or2) !important; color: #0a0908 !important; }
+
     /* ----- İçerik ----- */
     .main-content {
+        min-width: 0;
         margin-left: 0;
         padding: calc(var(--v2-bar-h) + 34px) 40px 60px;
         max-width: 1500px;
@@ -318,15 +331,57 @@ table th {
     .stats-grid .stat-card.warning .stat-value { color: var(--v2-or2); }
 }
 
-/* Orta genişlikte menü sıkışırsa: ikonları gizle, boşluğu azalt */
-@media (min-width: 769px) and (max-width: 1280px) {
-    .nav-item .nav-icon { display: none; }
-    .nav-item, .nav-more-btn { padding: 8px 12px; }
+/* Taşmayı önle: geniş tablo/listeler kendi içinde kayar, sayfa yana taşmaz */
+@media (min-width: 769px) {
+    .main-content table { display: block; max-width: 100%; overflow-x: auto; }
+    .main-content img, .main-content video { max-width: 100%; }
+}
+
+/* Dashboard'daki çift buton: artık üst barda sabit */
+@media (min-width: 769px) {
+    #open-manual-appointment-btn-dash { display: none; }
+}
+
+/* Genişlik azaldıkça menü kademeli sadeleşir; hiçbir genişlikte taşmaz */
+@media (min-width: 769px) and (max-width: 1700px) {
+    .nav-item:not(.nav-cta) .nav-icon,
+    .nav-more-btn i { display: none; }
+    .nav-more-menu .nav-item .nav-icon { display: inline-block; }
+    .nav-item, .nav-more-btn { padding: 8px 13px; }
+}
+@media (min-width: 769px) and (max-width: 1500px) {
     .user-details { display: none; }
-    .sidebar { gap: 14px; padding: 0 18px; }
-    .main-content { padding-inline: 24px; }
+    .sidebar { gap: 16px; padding: 0 20px; }
+    .main-content { padding-inline: 28px; }
+}
+@media (min-width: 769px) and (max-width: 1320px) {
+    .sidebar-header h2 { display: none; }
 }
 
 @media (min-width: 769px) and (max-width: 1200px) {
-    .sidebar-header h2 { display: none; }
+    .sidebar { gap: 10px; padding: 0 14px; }
+    .nav-item, .nav-more-btn { padding: 7px 9px; font-size: .8rem; }
+    .nav-item .badge { padding: 0 6px; }
+    .sidebar-footer .nav-cta { padding: 9px 13px; }
+    .user-info { display: none; }
+}
+@media (min-width: 769px) and (max-width: 900px) {
+    .sidebar-nav { gap: 0; padding: 3px; }
+    .nav-item, .nav-more-btn { padding: 7px 7px; font-size: .76rem; }
+    .sidebar-footer { gap: 6px; }
+    .sidebar-footer-actions { gap: 6px; }
+    .theme-toggle-btn, .sidebar-footer-actions .logout-btn { width: 32px; height: 32px; }
+}
+@media (min-width: 769px) and (max-width: 1050px) {
+    .sidebar { gap: 10px; padding: 0 12px; }
+    .nav-item, .nav-more-btn { padding: 7px 9px; font-size: .8rem; }
+    .sidebar-footer .nav-cta span:last-child { display: none; }
+    .sidebar-footer .nav-cta { padding: 9px 12px; }
+    .user-avatar { display: none; }
+}
+
+@media (min-width: 769px) and (max-width: 860px) {
+    .sidebar-header { display: none; }
+    .sidebar { gap: 8px; padding: 0 8px; }
+    .nav-item, .nav-more-btn { padding: 7px 6px; }
 }
